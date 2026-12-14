@@ -1,0 +1,235 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { animate, motion } from "framer-motion";
+import { AlertTriangle } from "lucide-react";
+import { Badge as UiBadge } from "./components/ui/badge";
+import { Progress } from "./components/ui/progress";
+import { Skeleton } from "./components/ui/skeleton";
+import { cn } from "./lib/utils";
+
+export const num = (value: number | null | undefined, digits = 0) =>
+  value === null || value === undefined || Number.isNaN(value)
+    ? "—"
+    : value.toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+export const gb = (value: number | null | undefined) => (value === null || value === undefined ? "—" : `${num(value, 2)} GB`);
+
+export const pct = (value: number | null | undefined) => (value === null || value === undefined ? "—" : `${num(value, 1)}%`);
+
+export const clock = (iso: string | null | undefined) => {
+  if (!iso) return "—";
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return iso;
+  return parsed.toISOString().slice(0, 16).replace("T", " ") + "Z";
+};
+
+export const shortTs = (iso: string) => iso.slice(11, 16);
+
+export const fadeUp = {
+  hidden: { opacity: 0, y: 10 },
+  show: (i: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] as const },
+  }),
+};
+
+/** Animated counter that tweens whenever its value changes. */
+export function AnimatedNumber({ value, digits = 0, suffix = "", prefix = "" }: {
+  value: number | null | undefined;
+  digits?: number;
+  suffix?: string;
+  prefix?: string;
+}) {
+  const [display, setDisplay] = useState(value ?? 0);
+  const previous = useRef(value ?? 0);
+
+  useEffect(() => {
+    if (value === null || value === undefined || Number.isNaN(value)) return;
+    const from = previous.current;
+    previous.current = value;
+    if (from === value) {
+      setDisplay(value);
+      return;
+    }
+    const controls = animate(from, value, {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => setDisplay(latest),
+    });
+    return () => controls.stop();
+  }, [value]);
+
+  if (value === null || value === undefined || Number.isNaN(value)) return <>—</>;
+  return <>{prefix}{num(display, digits)}{suffix}</>;
+}
+
+export function DigiLogo({ className = "h-7" }: { className?: string }) {
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}digiplus-logo.webp`}
+      alt="DigiPlus"
+      className={cn("w-auto object-contain", className)}
+      draggable={false}
+    />
+  );
+}
+
+/** The DigiPlus "wheel of vivid colours" — a slowly rotating conic donut. */
+export function BrandWheel({ className = "h-24 w-24", inner = "bg-panel" }: { className?: string; inner?: string }) {
+  return (
+    <div className={cn("brand-wheel animate-spin-slow rounded-full p-[26%]", className)} aria-hidden>
+      <div className={cn("h-full w-full rounded-full", inner)} />
+    </div>
+  );
+}
+
+export function Card({ title, icon, right, children, className = "", pad = true }: {
+  title?: string;
+  icon?: ReactNode;
+  right?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  pad?: boolean;
+}) {
+  return (
+    <motion.section
+      variants={fadeUp}
+      initial="hidden"
+      animate="show"
+      className={`card ${className}`}
+    >
+      {(title || right) && (
+        <header className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-2.5">
+          <div className="flex items-center gap-2">
+            {icon && <span className="text-brand-sky/90">{icon}</span>}
+            {title && <h2 className="card-title">{title}</h2>}
+          </div>
+          {right}
+        </header>
+      )}
+      <div className={pad ? "p-4" : ""}>{children}</div>
+    </motion.section>
+  );
+}
+
+export function Stat({ label, value, hint, tone = "default", icon, numericValue, numericDigits = 0, numericSuffix = "" }: {
+  label: string;
+  value: ReactNode;
+  hint?: ReactNode;
+  tone?: "default" | "good" | "warn" | "bad" | "cyan";
+  icon?: ReactNode;
+  numericValue?: number | null;
+  numericDigits?: number;
+  numericSuffix?: string;
+}) {
+  const tones: Record<string, string> = {
+    default: "text-slate-50",
+    good: "text-moss",
+    warn: "text-amberx",
+    bad: "text-rose-300",
+    cyan: "text-brand-sky",
+  };
+  const accents: Record<string, string> = {
+    default: "from-white/25",
+    good: "from-moss/70",
+    warn: "from-amberx/70",
+    bad: "from-danger/70",
+    cyan: "from-brand-gradient",
+  };
+  return (
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      animate="show"
+      whileHover={{ y: -2 }}
+      transition={{ type: "spring", stiffness: 400, damping: 28 }}
+      className="card relative overflow-hidden px-4 py-3"
+    >
+      <span className={cn("absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r to-transparent", tone === "cyan" ? "from-brand-blue via-brand-purple to-brand-magenta" : accents[tone])} />
+      <div className="flex items-center justify-between">
+        <p className="card-title">{label}</p>
+        {icon && <span className="text-slate-500">{icon}</span>}
+      </div>
+      <p className={`stat mt-2 ${tones[tone]}`}>
+        {numericValue !== undefined ? <AnimatedNumber value={numericValue} digits={numericDigits} suffix={numericSuffix} /> : value}
+      </p>
+      {hint && <p className="mt-1 text-[11px] leading-snug text-slate-500">{hint}</p>}
+    </motion.div>
+  );
+}
+
+export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "good" | "warn" | "bad" | "cyan" | "brand" }) {
+  return <UiBadge variant={tone}>{children}</UiBadge>;
+}
+
+/** Radix-backed determinate meter (pipeline progress, confidence scores). */
+export function Meter({ value, label, className }: { value: number; label?: string; className?: string }) {
+  const clamped = Math.max(0, Math.min(100, value));
+  return (
+    <div className={className}>
+      <Progress value={clamped} aria-label={label ?? "Progress"} />
+    </div>
+  );
+}
+
+export function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className="flex flex-col gap-1 text-[11px] font-medium uppercase tracking-wider text-slate-500">
+      {label}
+      {children}
+    </label>
+  );
+}
+
+export function Empty({ children }: { children: ReactNode }) {
+  return <div className="rounded-lg border border-dashed border-line px-4 py-8 text-center text-xs text-slate-500">{children}</div>;
+}
+
+export function Loading({ label = "Loading telemetry" }: { label?: string }) {
+  return (
+    <div className="space-y-3 px-1 py-4" aria-label={`${label}…`}>
+      <Skeleton className="h-4 w-40" />
+      <Skeleton className="h-24 w-full" />
+      <Skeleton className="h-4 w-2/3" />
+      <p className="pt-1 text-xs text-slate-500">{label}…</p>
+    </div>
+  );
+}
+
+export function ErrorBox({ error }: { error: string }) {
+  return (
+    <div className="flex items-start gap-2 rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-rose-200">
+      <AlertTriangle size={14} className="mt-0.5 shrink-0 text-danger" />
+      <span className="break-words">{error}</span>
+    </div>
+  );
+}
+
+export const chartAxis = {
+  stroke: "#3b3970",
+  tick: { fill: "#8b8bb8", fontSize: 10 },
+};
+
+export const tooltipStyle = {
+  contentStyle: {
+    background: "#100e2b",
+    border: "1px solid rgba(124,58,237,0.4)",
+    borderRadius: 10,
+    fontSize: 12,
+    color: "#e2e8f0",
+    boxShadow: "0 14px 40px -14px rgba(124,58,237,0.6)",
+  },
+  labelStyle: { color: "#a5a3d9", fontSize: 11 },
+};
+
+export function SectionHeader({ title, subtitle, right }: { title: string; subtitle: string; right?: ReactNode }) {
+  return (
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 className="font-display text-[22px] font-semibold tracking-tight text-white">{title}</h1>
+        <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-slate-500">{subtitle}</p>
+      </div>
+      {right}
+    </div>
+  );
+}
