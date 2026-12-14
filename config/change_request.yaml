@@ -1,0 +1,22 @@
+# Change request received 2026-12-08 (folder: "change request").
+# Source: change request/request.txt and change request/kpi_late.csv
+#
+# 1. Late rows: the collector was offline and has now sent its backlog.
+#    The CSV is ingested against the final grids; R1 (highest ingest_seq wins)
+#    still applies and the full feed is NOT re-read.
+# 2. New rule: an incident now needs 3 consecutive down intervals, not 2.
+#
+# Applying this computes A6/A7 on a post-change clone; A1-A5 stay as submitted.
+
+status: applied
+request_id: CR-LATE-20261208
+description: >-
+  Late collector backlog supplied in kpi_late.csv (some rows fill gaps, some
+  replace readings) and the incident threshold changes from 2 to 3 consecutive
+  down intervals.
+received_at: null
+operations:
+  - type: apply_late_rows
+    path: "change request/kpi_late.csv"
+  - type: set_incident_threshold
+    min_consecutive_intervals: 3

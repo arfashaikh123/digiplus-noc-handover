@@ -1,0 +1,67 @@
+# DigiPlus NOC pipeline configuration
+# All timestamps in the source KPI feed are UTC.
+
+project:
+  handover_ref: NOC-5900
+  name: DigiPlus Night Shift Handover
+  timezone: UTC
+  day2_start_interval: 288
+
+data:
+  kpi_path: data/raw/kpi_5min.csv
+  cells_path: data/raw/cells.csv
+  maintenance_path: data/raw/maintenance.csv
+  interval_minutes: 5
+  expected_intervals: 576
+  feed_start_utc: "2026-12-07T00:00:00Z"
+  feed_end_utc: "2026-12-09T00:00:00Z"
+
+storage:
+  # Compact gzip-compressed in-memory state. No SQLite/DB server is required.
+  state_path: output/state.pkl.gz
+
+output:
+  directory: output
+
+api:
+  # If no state file exists at startup, process the configured CSV once.
+  auto_run_if_missing: true
+
+pipeline:
+  # Set to 0 to use os.cpu_count() (capped at 8).
+  workers: 4
+  batch_size: 4000
+  # Bounded number of in-flight batches submitted to the process pool.
+  max_inflight_batches: 8
+
+event_time:
+  # A row may arrive at most two hours after its event-time interval.
+  allowed_lateness_minutes: 120
+  # Finalise buckets strictly older than the watermark; a row exactly on the
+  # boundary is still accepted.
+  late_policy: correct_and_replay
+
+traffic:
+  # The assessment PDF (R3) says "A cell's first reading counts as zero".
+  # Supported values: zero | include. Keep "zero" for assessment parity.
+  first_reading_policy: zero
+  bytes_per_gb: 1000000000
+
+prb:
+  # Vendor formats observed in the supplied feed. CHARLIE is a 0-1 ratio.
+  vendor_multipliers:
+    ALPHA: 1.0
+    BRAVO: 1.0
+    CHARLIE: 100.0
+  min_valid: 0.0
+  max_valid: 100.0
+
+decommissioning:
+  # Readings at or after decommissioned_at are data-quality anomalies and are
+  # never treated as a live cell interval.
+  expected_silence_after_timestamp: true
+
+analytics:
+  # R5 baseline rule. The supplied change request raises this to 3 for A6/A7.
+  min_consecutive_down_intervals: 2
+  site_merge_touching_intervals: false

@@ -1,0 +1,48 @@
+{
+  "handover_ref": "NOC-5900",
+  "receipt_kind": "computed_handover_receipt",
+  "receipt_note": "Self-checksummed handover receipt generated from the applied change request. It is not the assessment platform receipt; paste that code into line 1 of README.md when the platform provides it.",
+  "request_id": "CR-LATE-20261208",
+  "generated_at": "2026-12-14T06:44:39Z",
+  "answers": {
+    "A1": 272808,
+    "A2": 67285.35,
+    "A3": 21,
+    "A4": 42.13,
+    "A5": "MH6132-3,MH6431-1,MH7120-3,MH7124-2,MH8441-1",
+    "A6": 67286.22,
+    "A7": 18
+  },
+  "artefacts": {
+    "answers.json": {
+      "sha256": "7137f4cbf40d521086254d9c5936b06eb000e66fd520cee2c154f583100da28c",
+      "bytes": 1627
+    },
+    "incidents.csv": {
+      "sha256": "131c01067047258b96bdbcd1a2df80f8428641cdc14b38374824aea9f0c2c8e4",
+      "bytes": 5706
+    },
+    "sleeping_cells.csv": {
+      "sha256": "b6696974a2e0c1619f9465c4d9d0e1e8912583146fb9376cf4bc15b13ca02447",
+      "bytes": 11514
+    },
+    "data_quality.json": {
+      "sha256": "70e59b1470b8f110c3fa79439e12d746d67ef40d6bb41288792b67287d040985",
+      "bytes": 11526
+    },
+    "cell_totals.csv": {
+      "sha256": "8c22339a57fef20ad1cca6fe4105fbb5e0286cead0b171249cb106a79e204ddb",
+      "bytes": 49999
+    },
+    "network_timeline.csv": {
+      "sha256": "274036457be3e0bfdf3efdec19ccd9a7b7d0af11afb78052ab2acd94ba55ac8e",
+      "bytes": 34726
+    },
+    "change_request.json": {
+      "sha256": "ad2c6f7c063a42e8be1a6733334d6f6f116c2dfdf1569b30f9e572aad43ea653",
+      "bytes": 36065
+    }
+  },
+  "assessment_receipt": null,
+  "self_checksum": "5a24ebfd3ecf0baa4c1ce090cf24ed0f2480e5f0ea7ec0602bcbd730cd406f69"
+}

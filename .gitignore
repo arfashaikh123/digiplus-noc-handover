@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Runtime state and throwaway artefacts
+output/state.pkl.gz
+output/test-artifacts/
+output/benchmarks/
+data/uploads/
+
+# Duplicate copies of the source feed (canonical working copies live in data/raw/)
+/kpi_5min.csv
+/cells.csv
+/maintenance.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

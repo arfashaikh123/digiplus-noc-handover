@@ -1,0 +1,5 @@
+Change request
+Late rows. A collector was offline and has now sent what it held. Download kpi_late.csv. These rows are more than 2 hours late. Some fill gaps, some replace readings you have (R1 still applies).
+New rule. An incident now needs 3 down intervals in a row, not 2.
+Download kpi_late.csv
+Apply both, then fill A6 and A7 and generate a new receipt. Try not to re-read the whole feed.

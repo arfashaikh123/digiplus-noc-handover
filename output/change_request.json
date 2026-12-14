@@ -1,0 +1,1206 @@
+{
+  "handover_ref": "NOC-5900",
+  "generated_at": "2026-12-14T06:44:39Z",
+  "status": "applied",
+  "request_id": "CR-LATE-20261208",
+  "description": "Late collector backlog supplied in kpi_late.csv (some rows fill gaps, some replace readings) and the incident threshold changes from 2 to 3 consecutive down intervals.",
+  "applied_at": "2026-12-14T07:06:28Z",
+  "min_consecutive_down_intervals": 3,
+  "baseline_a2": 67285.35,
+  "baseline_a3": 21,
+  "post_a2": 67286.22,
+  "post_a3": 18,
+  "comparison": {
+    "baseline": {
+      "A1": 272808,
+      "A2": 67285.35,
+      "A3": 21
+    },
+    "post_change": {
+      "A6": 67286.22,
+      "A7": 18
+    },
+    "traffic_delta_gb": 0.87,
+    "incident_delta": -3,
+    "reclassified_to_planned": 0,
+    "incidents_removed_by_cell_exclusion": 0,
+    "operations": [
+      {
+        "type": "apply_late_rows",
+        "path": "F:\\ARFA PROJECTS\\DigiPlus\\change request\\kpi_late.csv",
+        "rows_in_file": 99,
+        "parsed": 99,
+        "malformed": 0,
+        "applied": 99,
+        "filled_gaps": 78,
+        "replaced_readings": 21,
+        "ignored_lower_ingest_seq": 0,
+        "outside_feed_range": 0,
+        "affected_cells": [
+          "MH1627-1",
+          "MH1627-2",
+          "MH1627-3",
+          "MH2335-1",
+          "MH2335-2",
+          "MH2934-3",
+          "MH3419-1",
+          "MH3419-2",
+          "MH3419-3",
+          "MH3963-2",
+          "MH4437-1",
+          "MH4437-2",
+          "MH5234-1",
+          "MH5234-2",
+          "MH5234-3",
+          "MH6061-1",
+          "MH6061-2",
+          "MH6061-3",
+          "MH6118-1",
+          "MH6118-2",
+          "MH6118-3",
+          "MH6132-1",
+          "MH6132-2",
+          "MH7172-2",
+          "MH7314-1",
+          "MH7314-2",
+          "MH7314-3"
+        ],
+        "older_than_2h_watermark": 78,
+        "watermark": "2026-12-08T21:55:00Z",
+        "rows": [
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:40:00Z",
+            "ingest_seq": 1070014,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T18:05:00Z",
+            "ingest_seq": 1070016,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:45:00Z",
+            "ingest_seq": 1070018,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:15:00Z",
+            "ingest_seq": 1070019,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6132-1",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070021,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T09:55:00Z",
+            "ingest_seq": 1070023,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH1627-2",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070025,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH6118-2",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070028,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH4437-2",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070029,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH2335-1",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070031,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH3963-2",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070032,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH5234-1",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070033,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:45:00Z",
+            "ingest_seq": 1070034,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH3419-1",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070037,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:30:00Z",
+            "ingest_seq": 1070039,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH2934-3",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070041,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T10:05:00Z",
+            "ingest_seq": 1070042,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T09:45:00Z",
+            "ingest_seq": 1070043,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T10:00:00Z",
+            "ingest_seq": 1070046,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:20:00Z",
+            "ingest_seq": 1070048,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:00:00Z",
+            "ingest_seq": 1070050,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:40:00Z",
+            "ingest_seq": 1070053,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:20:00Z",
+            "ingest_seq": 1070055,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T09:30:00Z",
+            "ingest_seq": 1070058,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T09:20:00Z",
+            "ingest_seq": 1070059,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH2335-2",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070062,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:00:00Z",
+            "ingest_seq": 1070063,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T18:05:00Z",
+            "ingest_seq": 1070065,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T10:05:00Z",
+            "ingest_seq": 1070068,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH1627-3",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070071,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:30:00Z",
+            "ingest_seq": 1070072,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:15:00Z",
+            "ingest_seq": 1070075,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T09:55:00Z",
+            "ingest_seq": 1070076,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:10:00Z",
+            "ingest_seq": 1070077,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T09:50:00Z",
+            "ingest_seq": 1070079,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T09:30:00Z",
+            "ingest_seq": 1070080,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:05:00Z",
+            "ingest_seq": 1070082,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T09:20:00Z",
+            "ingest_seq": 1070084,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6118-3",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070087,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH6118-1",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070088,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:50:00Z",
+            "ingest_seq": 1070089,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T18:10:00Z",
+            "ingest_seq": 1070090,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T10:00:00Z",
+            "ingest_seq": 1070092,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T09:45:00Z",
+            "ingest_seq": 1070093,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH3419-2",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070095,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T10:05:00Z",
+            "ingest_seq": 1070097,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:55:00Z",
+            "ingest_seq": 1070100,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH1627-1",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070101,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:55:00Z",
+            "ingest_seq": 1070104,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T09:35:00Z",
+            "ingest_seq": 1070105,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T18:10:00Z",
+            "ingest_seq": 1070107,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:35:00Z",
+            "ingest_seq": 1070109,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T09:30:00Z",
+            "ingest_seq": 1070111,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH4437-1",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070112,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T18:05:00Z",
+            "ingest_seq": 1070114,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:25:00Z",
+            "ingest_seq": 1070115,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:45:00Z",
+            "ingest_seq": 1070118,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:35:00Z",
+            "ingest_seq": 1070121,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:10:00Z",
+            "ingest_seq": 1070123,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T09:35:00Z",
+            "ingest_seq": 1070126,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:40:00Z",
+            "ingest_seq": 1070129,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:25:00Z",
+            "ingest_seq": 1070131,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:55:00Z",
+            "ingest_seq": 1070134,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T18:00:00Z",
+            "ingest_seq": 1070136,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T09:45:00Z",
+            "ingest_seq": 1070137,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:30:00Z",
+            "ingest_seq": 1070139,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:35:00Z",
+            "ingest_seq": 1070140,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T18:10:00Z",
+            "ingest_seq": 1070142,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:25:00Z",
+            "ingest_seq": 1070143,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:15:00Z",
+            "ingest_seq": 1070144,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T17:10:00Z",
+            "ingest_seq": 1070145,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T18:00:00Z",
+            "ingest_seq": 1070148,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T09:50:00Z",
+            "ingest_seq": 1070150,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:50:00Z",
+            "ingest_seq": 1070153,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T09:40:00Z",
+            "ingest_seq": 1070156,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T09:55:00Z",
+            "ingest_seq": 1070159,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:20:00Z",
+            "ingest_seq": 1070161,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T18:15:00Z",
+            "ingest_seq": 1070164,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T18:15:00Z",
+            "ingest_seq": 1070166,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:05:00Z",
+            "ingest_seq": 1070168,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T09:25:00Z",
+            "ingest_seq": 1070171,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:50:00Z",
+            "ingest_seq": 1070174,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T09:25:00Z",
+            "ingest_seq": 1070176,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T09:25:00Z",
+            "ingest_seq": 1070177,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T18:00:00Z",
+            "ingest_seq": 1070179,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T09:20:00Z",
+            "ingest_seq": 1070182,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH5234-2",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070183,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH3419-3",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070185,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH5234-3",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070186,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH6061-3",
+            "ts": "2026-12-08T09:40:00Z",
+            "ingest_seq": 1070188,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6132-2",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070189,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH6061-2",
+            "ts": "2026-12-08T09:50:00Z",
+            "ingest_seq": 1070192,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T10:00:00Z",
+            "ingest_seq": 1070194,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-1",
+            "ts": "2026-12-08T18:15:00Z",
+            "ingest_seq": 1070197,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T09:40:00Z",
+            "ingest_seq": 1070200,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-2",
+            "ts": "2026-12-08T17:05:00Z",
+            "ingest_seq": 1070202,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7172-2",
+            "ts": "2026-12-08T23:55:00Z",
+            "ingest_seq": 1070205,
+            "action": "replaced"
+          },
+          {
+            "cell_id": "MH6061-1",
+            "ts": "2026-12-08T09:35:00Z",
+            "ingest_seq": 1070208,
+            "action": "filled_gap"
+          },
+          {
+            "cell_id": "MH7314-3",
+            "ts": "2026-12-08T17:00:00Z",
+            "ingest_seq": 1070210,
+            "action": "filled_gap"
+          }
+        ]
+      },
+      {
+        "type": "set_incident_threshold",
+        "min_consecutive_intervals": 3,
+        "previous_min_consecutive_intervals": 2
+      }
+    ],
+    "added_maintenance_windows": [],
+    "excluded_cells": [],
+    "post_change_summary": {
+      "clean_readings": 272886,
+      "missing_readings": 1859,
+      "duplicates_removed": 5456,
+      "mean_prb": 42.12,
+      "planned_incidents": 6,
+      "unplanned_incidents": 18,
+      "site_incidents": 24,
+      "sleeping_high_confidence": "MH6132-3, MH6431-1, MH7120-3, MH7124-2, MH8441-1"
+    },
+    "post_change_incidents": [
+      {
+        "incident_id": "INC-0001",
+        "site_id": "MH5164",
+        "cluster": "CL-04",
+        "vendor": "CHARLIE",
+        "affected_cell_ids": [
+          "MH5164-1"
+        ],
+        "start_utc": "2026-12-07T02:30:00Z",
+        "end_utc": "2026-12-07T02:45:00Z",
+        "duration_minutes": 15,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 3
+      },
+      {
+        "incident_id": "INC-0002",
+        "site_id": "MH4901",
+        "cluster": "CL-07",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH4901-1",
+          "MH4901-3"
+        ],
+        "start_utc": "2026-12-07T04:15:00Z",
+        "end_utc": "2026-12-07T04:45:00Z",
+        "duration_minutes": 30,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 11
+      },
+      {
+        "incident_id": "INC-0003",
+        "site_id": "MH5597",
+        "cluster": "CL-08",
+        "vendor": "CHARLIE",
+        "affected_cell_ids": [
+          "MH5597-1",
+          "MH5597-2",
+          "MH5597-3"
+        ],
+        "start_utc": "2026-12-07T06:40:00Z",
+        "end_utc": "2026-12-07T07:35:00Z",
+        "duration_minutes": 55,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 29
+      },
+      {
+        "incident_id": "INC-0004",
+        "site_id": "MH2242",
+        "cluster": "CL-08",
+        "vendor": "BRAVO",
+        "affected_cell_ids": [
+          "MH2242-1"
+        ],
+        "start_utc": "2026-12-07T08:10:00Z",
+        "end_utc": "2026-12-07T08:50:00Z",
+        "duration_minutes": 40,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 8
+      },
+      {
+        "incident_id": "INC-0005",
+        "site_id": "MH4878",
+        "cluster": "CL-02",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH4878-1",
+          "MH4878-2",
+          "MH4878-3"
+        ],
+        "start_utc": "2026-12-07T09:30:00Z",
+        "end_utc": "2026-12-07T11:10:00Z",
+        "duration_minutes": 100,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 59
+      },
+      {
+        "incident_id": "INC-0006",
+        "site_id": "MH6440",
+        "cluster": "CL-03",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH6440-1",
+          "MH6440-2"
+        ],
+        "start_utc": "2026-12-07T17:00:00Z",
+        "end_utc": "2026-12-07T17:15:00Z",
+        "duration_minutes": 15,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 6
+      },
+      {
+        "incident_id": "INC-0007",
+        "site_id": "MH3760",
+        "cluster": "CL-04",
+        "vendor": "CHARLIE",
+        "affected_cell_ids": [
+          "MH3760-3"
+        ],
+        "start_utc": "2026-12-07T18:30:00Z",
+        "end_utc": "2026-12-07T19:10:00Z",
+        "duration_minutes": 40,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 8
+      },
+      {
+        "incident_id": "INC-0008",
+        "site_id": "MH2219",
+        "cluster": "CL-08",
+        "vendor": "BRAVO",
+        "affected_cell_ids": [
+          "MH2219-2"
+        ],
+        "start_utc": "2026-12-07T18:45:00Z",
+        "end_utc": "2026-12-07T19:25:00Z",
+        "duration_minutes": 40,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 8
+      },
+      {
+        "incident_id": "INC-0009",
+        "site_id": "MH8273",
+        "cluster": "CL-04",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH8273-1",
+          "MH8273-2",
+          "MH8273-3"
+        ],
+        "start_utc": "2026-12-07T21:05:00Z",
+        "end_utc": "2026-12-07T22:10:00Z",
+        "duration_minutes": 65,
+        "classification": "planned",
+        "maintenance_ticket": "CHG-97684",
+        "maintenance_activity": "Baseband replacement",
+        "explanation": "Complete incident [2026-12-07T21:05:00Z, 2026-12-07T22:10:00Z) is inside approved maintenance CHG-97684 [2026-12-07T20:30:00Z, 2026-12-07T22:30:00Z).",
+        "cell_interval_count": 38
+      },
+      {
+        "incident_id": "INC-0010",
+        "site_id": "MH6999",
+        "cluster": "CL-08",
+        "vendor": "BRAVO",
+        "affected_cell_ids": [
+          "MH6999-1",
+          "MH6999-2",
+          "MH6999-3"
+        ],
+        "start_utc": "2026-12-07T21:10:00Z",
+        "end_utc": "2026-12-07T22:30:00Z",
+        "duration_minutes": 80,
+        "classification": "planned",
+        "maintenance_ticket": "CHG-73834",
+        "maintenance_activity": "Software upgrade",
+        "explanation": "Complete incident [2026-12-07T21:10:00Z, 2026-12-07T22:30:00Z) is inside approved maintenance CHG-73834 [2026-12-07T20:00:00Z, 2026-12-07T23:00:00Z).",
+        "cell_interval_count": 47
+      },
+      {
+        "incident_id": "INC-0011",
+        "site_id": "MH3071",
+        "cluster": "CL-01",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH3071-1",
+          "MH3071-2",
+          "MH3071-3"
+        ],
+        "start_utc": "2026-12-07T21:55:00Z",
+        "end_utc": "2026-12-07T23:10:00Z",
+        "duration_minutes": 75,
+        "classification": "planned",
+        "maintenance_ticket": "CHG-46716",
+        "maintenance_activity": "Baseband replacement",
+        "explanation": "Complete incident [2026-12-07T21:55:00Z, 2026-12-07T23:10:00Z) is inside approved maintenance CHG-46716 [2026-12-07T21:30:00Z, 2026-12-08T00:00:00Z).",
+        "cell_interval_count": 42
+      },
+      {
+        "incident_id": "INC-0012",
+        "site_id": "MH4826",
+        "cluster": "CL-04",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH4826-1",
+          "MH4826-2",
+          "MH4826-3"
+        ],
+        "start_utc": "2026-12-08T00:05:00Z",
+        "end_utc": "2026-12-08T00:20:00Z",
+        "duration_minutes": 15,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 9
+      },
+      {
+        "incident_id": "INC-0013",
+        "site_id": "MH1081",
+        "cluster": "CL-07",
+        "vendor": "CHARLIE",
+        "affected_cell_ids": [
+          "MH1081-1",
+          "MH1081-2",
+          "MH1081-3"
+        ],
+        "start_utc": "2026-12-08T01:00:00Z",
+        "end_utc": "2026-12-08T02:40:00Z",
+        "duration_minutes": 100,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 58
+      },
+      {
+        "incident_id": "INC-0014",
+        "site_id": "MH2815",
+        "cluster": "CL-02",
+        "vendor": "BRAVO",
+        "affected_cell_ids": [
+          "MH2815-1"
+        ],
+        "start_utc": "2026-12-08T07:50:00Z",
+        "end_utc": "2026-12-08T08:15:00Z",
+        "duration_minutes": 25,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 5
+      },
+      {
+        "incident_id": "INC-0015",
+        "site_id": "MH1754",
+        "cluster": "CL-01",
+        "vendor": "BRAVO",
+        "affected_cell_ids": [
+          "MH1754-2"
+        ],
+        "start_utc": "2026-12-08T09:10:00Z",
+        "end_utc": "2026-12-08T09:55:00Z",
+        "duration_minutes": 45,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 9
+      },
+      {
+        "incident_id": "INC-0016",
+        "site_id": "MH1143",
+        "cluster": "CL-02",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH1143-1"
+        ],
+        "start_utc": "2026-12-08T09:55:00Z",
+        "end_utc": "2026-12-08T10:25:00Z",
+        "duration_minutes": 30,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 6
+      },
+      {
+        "incident_id": "INC-0017",
+        "site_id": "MH7633",
+        "cluster": "CL-08",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH7633-1",
+          "MH7633-2"
+        ],
+        "start_utc": "2026-12-08T16:00:00Z",
+        "end_utc": "2026-12-08T16:50:00Z",
+        "duration_minutes": 50,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 20
+      },
+      {
+        "incident_id": "INC-0018",
+        "site_id": "MH7314",
+        "cluster": "CL-01",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH7314-1",
+          "MH7314-2",
+          "MH7314-3"
+        ],
+        "start_utc": "2026-12-08T17:15:00Z",
+        "end_utc": "2026-12-08T18:05:00Z",
+        "duration_minutes": 50,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 27
+      },
+      {
+        "incident_id": "INC-0019",
+        "site_id": "MH4660",
+        "cluster": "CL-04",
+        "vendor": "CHARLIE",
+        "affected_cell_ids": [
+          "MH4660-1",
+          "MH4660-2",
+          "MH4660-3"
+        ],
+        "start_utc": "2026-12-08T18:10:00Z",
+        "end_utc": "2026-12-08T18:40:00Z",
+        "duration_minutes": 30,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 16
+      },
+      {
+        "incident_id": "INC-0020",
+        "site_id": "MH4066",
+        "cluster": "CL-04",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH4066-3"
+        ],
+        "start_utc": "2026-12-08T19:00:00Z",
+        "end_utc": "2026-12-08T20:00:00Z",
+        "duration_minutes": 60,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 12
+      },
+      {
+        "incident_id": "INC-0021",
+        "site_id": "MH3329",
+        "cluster": "CL-01",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH3329-1",
+          "MH3329-2",
+          "MH3329-3"
+        ],
+        "start_utc": "2026-12-08T20:40:00Z",
+        "end_utc": "2026-12-08T21:20:00Z",
+        "duration_minutes": 40,
+        "classification": "planned",
+        "maintenance_ticket": "CHG-28564",
+        "maintenance_activity": "Software upgrade",
+        "explanation": "Complete incident [2026-12-08T20:40:00Z, 2026-12-08T21:20:00Z) is inside approved maintenance CHG-28564 [2026-12-08T19:30:00Z, 2026-12-08T21:30:00Z).",
+        "cell_interval_count": 22
+      },
+      {
+        "incident_id": "INC-0022",
+        "site_id": "MH4862",
+        "cluster": "CL-07",
+        "vendor": "BRAVO",
+        "affected_cell_ids": [
+          "MH4862-1",
+          "MH4862-2",
+          "MH4862-3"
+        ],
+        "start_utc": "2026-12-08T20:45:00Z",
+        "end_utc": "2026-12-08T21:40:00Z",
+        "duration_minutes": 55,
+        "classification": "planned",
+        "maintenance_ticket": "CHG-61265",
+        "maintenance_activity": "Antenna swap",
+        "explanation": "Complete incident [2026-12-08T20:45:00Z, 2026-12-08T21:40:00Z) is inside approved maintenance CHG-61265 [2026-12-08T20:00:00Z, 2026-12-08T22:00:00Z).",
+        "cell_interval_count": 31
+      },
+      {
+        "incident_id": "INC-0023",
+        "site_id": "MH7401",
+        "cluster": "CL-02",
+        "vendor": "ALPHA",
+        "affected_cell_ids": [
+          "MH7401-1",
+          "MH7401-2",
+          "MH7401-3"
+        ],
+        "start_utc": "2026-12-08T20:50:00Z",
+        "end_utc": "2026-12-08T22:10:00Z",
+        "duration_minutes": 80,
+        "classification": "planned",
+        "maintenance_ticket": "CHG-12426",
+        "maintenance_activity": "Baseband replacement",
+        "explanation": "Complete incident [2026-12-08T20:50:00Z, 2026-12-08T22:10:00Z) is inside approved maintenance CHG-12426 [2026-12-08T20:00:00Z, 2026-12-08T22:30:00Z).",
+        "cell_interval_count": 46
+      },
+      {
+        "incident_id": "INC-0024",
+        "site_id": "MH2656",
+        "cluster": "CL-05",
+        "vendor": "BRAVO",
+        "affected_cell_ids": [
+          "MH2656-1"
+        ],
+        "start_utc": "2026-12-08T22:15:00Z",
+        "end_utc": "2026-12-08T23:00:00Z",
+        "duration_minutes": 45,
+        "classification": "unplanned",
+        "maintenance_ticket": null,
+        "maintenance_activity": null,
+        "explanation": "No approved maintenance window fully contains the incident.",
+        "cell_interval_count": 9
+      }
+    ],
+    "late_rows": {
+      "rows_in_file": 99,
+      "parsed": 99,
+      "malformed": 0,
+      "applied": 99,
+      "filled_gaps": 78,
+      "replaced_readings": 21,
+      "ignored_lower_ingest_seq": 0,
+      "outside_feed_range": 0,
+      "affected_cells": [
+        "MH1627-1",
+        "MH1627-2",
+        "MH1627-3",
+        "MH2335-1",
+        "MH2335-2",
+        "MH2934-3",
+        "MH3419-1",
+        "MH3419-2",
+        "MH3419-3",
+        "MH3963-2",
+        "MH4437-1",
+        "MH4437-2",
+        "MH5234-1",
+        "MH5234-2",
+        "MH5234-3",
+        "MH6061-1",
+        "MH6061-2",
+        "MH6061-3",
+        "MH6118-1",
+        "MH6118-2",
+        "MH6118-3",
+        "MH6132-1",
+        "MH6132-2",
+        "MH7172-2",
+        "MH7314-1",
+        "MH7314-2",
+        "MH7314-3"
+      ],
+      "older_than_2h_watermark": 78,
+      "watermark": "2026-12-08T21:55:00Z"
+    }
+  },
+  "request": {
+    "status": "applied",
+    "request_id": "CR-LATE-20261208",
+    "description": "Late collector backlog supplied in kpi_late.csv (some rows fill gaps, some replace readings) and the incident threshold changes from 2 to 3 consecutive down intervals.",
+    "received_at": null,
+    "operations": [
+      {
+        "type": "apply_late_rows",
+        "scope": null,
+        "factor": null,
+        "cell_id": null,
+        "start_utc": null,
+        "end_utc": null,
+        "mode": null,
+        "ticket": null,
+        "site_id": null,
+        "activity": null,
+        "start_ist": null,
+        "end_ist": null,
+        "cell_ids": [],
+        "path": "change request/kpi_late.csv",
+        "min_consecutive_intervals": null
+      },
+      {
+        "type": "set_incident_threshold",
+        "scope": null,
+        "factor": null,
+        "cell_id": null,
+        "start_utc": null,
+        "end_utc": null,
+        "mode": null,
+        "ticket": null,
+        "site_id": null,
+        "activity": null,
+        "start_ist": null,
+        "end_ist": null,
+        "cell_ids": [],
+        "path": null,
+        "min_consecutive_intervals": 3
+      }
+    ]
+  }
+}

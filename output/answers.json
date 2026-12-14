@@ -1,0 +1,77 @@
+{
+  "handover_ref": "NOC-5900",
+  "answers": {
+    "A1": 272808,
+    "A2": 67285.35,
+    "A3": 21,
+    "A4": 42.13,
+    "A5": "MH6132-3,MH6431-1,MH7120-3,MH7124-2,MH8441-1",
+    "A6": 67286.22,
+    "A7": 18
+  },
+  "change_request_status": "applied",
+  "baseline": {
+    "A1": 272808,
+    "A2": 67285.35,
+    "A3": 21,
+    "A4": 42.13,
+    "A5": "MH6132-3,MH6431-1,MH7120-3,MH7124-2,MH8441-1"
+  },
+  "post_change": {
+    "A6": 67286.22,
+    "A7": 18,
+    "request_id": "CR-LATE-20261208"
+  },
+  "diagnostics": {
+    "total_traffic_bytes": 67285347344589.0,
+    "day1_traffic_gb": 33792.649958,
+    "day2_traffic_gb": 33492.697387,
+    "mean_prb_unrounded": 42.127396,
+    "valid_prb_readings": 271486,
+    "duplicate_groups": 5435,
+    "duplicates_removed": 5435,
+    "missing_readings": 1937,
+    "late_rows": 0,
+    "planned_incidents": 6,
+    "unplanned_incidents": 21,
+    "sleeping_high_confidence": [
+      "MH6132-3",
+      "MH6431-1",
+      "MH7120-3",
+      "MH7124-2",
+      "MH8441-1"
+    ],
+    "sleeping_investigation": [
+      "MH1858-2",
+      "MH2002-1",
+      "MH2196-2",
+      "MH2399-3",
+      "MH2410-1",
+      "MH2992-2",
+      "MH3456-2",
+      "MH5164-1",
+      "MH5164-3",
+      "MH5370-3",
+      "MH5513-1",
+      "MH5881-3",
+      "MH6477-1",
+      "MH6477-2",
+      "MH6803-3",
+      "MH6832-2",
+      "MH7172-2",
+      "MH7314-2",
+      "MH8273-1",
+      "MH8273-3",
+      "MH8631-1",
+      "MH8631-3",
+      "MH8946-2",
+      "MH9048-1",
+      "MH9048-2",
+      "MH9673-1",
+      "MH9711-2",
+      "MH9847-2"
+    ],
+    "first_reading_policy": "zero"
+  },
+  "generated_at": "2026-12-14T06:44:39Z"
+}

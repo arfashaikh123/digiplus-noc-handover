@@ -1,0 +1,26 @@
+# Sleeping-cell detection thresholds.
+# Precision-oriented: only sustained, well-evidenced anomalies become A5.
+
+sleeping_cells:
+  # Day-1 matched slot must have carried at least this many bytes in 5 minutes
+  # (1,000,000 bytes = 8 Mbit, a meaningful busy interval).
+  min_baseline_bytes_per_interval: 1000000
+  # Day-2 actual must be at or below this fraction of the Day-1 baseline.
+  max_actual_to_baseline_ratio: 0.05
+  # Absolute near-zero ceiling; a slot must satisfy both the ratio and this cap.
+  max_actual_bytes_per_interval: 100000
+  # Sustained anomaly requirement (6 intervals * 5 min = 30 min).
+  min_sustained_minutes: 30
+  min_availability_pct: 99.0
+  # Aggregate evidence guards.
+  min_window_baseline_bytes: 6000000
+  min_traffic_reduction_pct: 95.0
+  # Confidence: >= 80 is high. Only high-confidence cells enter A5.
+  high_confidence_threshold: 80.0
+  # Investigate shorter / weaker runs separately; never include in A5.
+  investigation_min_duration_minutes: 15
+  investigation_max_actual_to_baseline_ratio: 0.20
+  investigation_max_candidates: 100
+  # Exclude intervals that overlap the start/end of the feed or a
+  # decommissioning boundary by this margin (minutes).
+  edge_guard_minutes: 5

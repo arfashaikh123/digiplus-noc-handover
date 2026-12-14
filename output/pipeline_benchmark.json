@@ -1,0 +1,63 @@
+{
+  "handover_ref": "NOC-5900",
+  "dataset": {
+    "kpi_path": "F:\\ARFA PROJECTS\\DigiPlus\\data\\raw\\kpi_5min.csv",
+    "raw_rows": 278243,
+    "clean_readings": 272808
+  },
+  "created_at": "2026-12-14T06:41:17Z",
+  "runs": {
+    "workers_1": {
+      "workers": 1,
+      "run_id": "RUN-20261214T064030-6c3d5a",
+      "raw_rows": 278243,
+      "clean_readings": 272808,
+      "duplicates_removed": 5435,
+      "wall_clock_seconds": 20.1885,
+      "benchmark_script_wall_seconds": 20.6266,
+      "rows_per_second": 13782.22,
+      "peak_memory_mb": 123.57,
+      "parse_seconds": 17.395,
+      "ingest_seconds": 17.395,
+      "analytics_seconds": 2.5677,
+      "batch_size": 4000,
+      "state_path": "F:\\ARFA PROJECTS\\DigiPlus\\output\\benchmarks\\state_w1.pkl.gz",
+      "measured_at": "2026-12-14T06:40:51Z",
+      "source_hashes": {
+        "kpi_5min.csv": "c9126c91a8f947f3b09802f33de212b39ac84518cfa1b8c31bcbe5ac1ecb3fb9",
+        "cells.csv": "1c18f6baefb46a38bbe949e40d7156c175a415cecb02dc41a2e19b00cbc7b63b",
+        "maintenance.csv": "7efe6d060f76b88be9780a11edd1799835f1330a7748b1ae67c9581b89acdf01"
+      }
+    },
+    "workers_4": {
+      "workers": 4,
+      "run_id": "RUN-20261214T064057-d10fe2",
+      "raw_rows": 278243,
+      "clean_readings": 272808,
+      "duplicates_removed": 5435,
+      "wall_clock_seconds": 20.284,
+      "benchmark_script_wall_seconds": 20.6396,
+      "rows_per_second": 13717.36,
+      "peak_memory_mb": 238.37,
+      "parse_seconds": 18.3968,
+      "ingest_seconds": 18.3968,
+      "analytics_seconds": 1.694,
+      "batch_size": 4000,
+      "state_path": "F:\\ARFA PROJECTS\\DigiPlus\\output\\benchmarks\\state_w4.pkl.gz",
+      "measured_at": "2026-12-14T06:41:17Z",
+      "source_hashes": {
+        "kpi_5min.csv": "c9126c91a8f947f3b09802f33de212b39ac84518cfa1b8c31bcbe5ac1ecb3fb9",
+        "cells.csv": "1c18f6baefb46a38bbe949e40d7156c175a415cecb02dc41a2e19b00cbc7b63b",
+        "maintenance.csv": "7efe6d060f76b88be9780a11edd1799835f1330a7748b1ae67c9581b89acdf01"
+      }
+    }
+  },
+  "comparison": {
+    "one_worker_seconds": 20.1885,
+    "four_worker_seconds": 20.284,
+    "speedup_1_to_4": 0.995,
+    "rows_per_second_1": 13782.22,
+    "rows_per_second_4": 13717.36,
+    "honest_note": "Measured on this machine and dataset. Process startup and IPC overhead can outweigh parallel parsing gains for a ~278k-row CSV."
+  }
+}

@@ -1,0 +1,28 @@
+incident_id,site_id,cluster,vendor,affected_cell_ids,start_utc,end_utc,duration_minutes,classification,maintenance_ticket,maintenance_activity,cell_interval_count,explanation
+INC-0001,MH5164,CL-04,CHARLIE,"[""MH5164-1""]",2026-12-07T02:30:00Z,2026-12-07T02:45:00Z,15,unplanned,,,3,No approved maintenance window fully contains the incident.
+INC-0002,MH4901,CL-07,ALPHA,"[""MH4901-1"", ""MH4901-3""]",2026-12-07T04:15:00Z,2026-12-07T04:45:00Z,30,unplanned,,,11,No approved maintenance window fully contains the incident.
+INC-0003,MH5597,CL-08,CHARLIE,"[""MH5597-1"", ""MH5597-2"", ""MH5597-3""]",2026-12-07T06:40:00Z,2026-12-07T07:35:00Z,55,unplanned,,,29,No approved maintenance window fully contains the incident.
+INC-0004,MH4939,CL-08,ALPHA,"[""MH4939-2""]",2026-12-07T07:35:00Z,2026-12-07T07:45:00Z,10,unplanned,,,2,No approved maintenance window fully contains the incident.
+INC-0005,MH2242,CL-08,BRAVO,"[""MH2242-1""]",2026-12-07T08:10:00Z,2026-12-07T08:50:00Z,40,unplanned,,,8,No approved maintenance window fully contains the incident.
+INC-0006,MH4878,CL-02,ALPHA,"[""MH4878-1"", ""MH4878-2"", ""MH4878-3""]",2026-12-07T09:30:00Z,2026-12-07T11:10:00Z,100,unplanned,,,59,No approved maintenance window fully contains the incident.
+INC-0007,MH7731,CL-05,ALPHA,"[""MH7731-1""]",2026-12-07T13:25:00Z,2026-12-07T13:35:00Z,10,unplanned,,,2,No approved maintenance window fully contains the incident.
+INC-0008,MH6440,CL-03,ALPHA,"[""MH6440-1"", ""MH6440-2""]",2026-12-07T17:00:00Z,2026-12-07T17:15:00Z,15,unplanned,,,6,No approved maintenance window fully contains the incident.
+INC-0009,MH3760,CL-04,CHARLIE,"[""MH3760-3""]",2026-12-07T18:30:00Z,2026-12-07T19:10:00Z,40,unplanned,,,8,No approved maintenance window fully contains the incident.
+INC-0010,MH2219,CL-08,BRAVO,"[""MH2219-2""]",2026-12-07T18:45:00Z,2026-12-07T19:25:00Z,40,unplanned,,,8,No approved maintenance window fully contains the incident.
+INC-0011,MH8273,CL-04,ALPHA,"[""MH8273-1"", ""MH8273-2"", ""MH8273-3""]",2026-12-07T21:05:00Z,2026-12-07T22:10:00Z,65,planned,CHG-97684,Baseband replacement,38,"Complete incident [2026-12-07T21:05:00Z, 2026-12-07T22:10:00Z) is inside approved maintenance CHG-97684 [2026-12-07T20:30:00Z, 2026-12-07T22:30:00Z)."
+INC-0012,MH6999,CL-08,BRAVO,"[""MH6999-1"", ""MH6999-2"", ""MH6999-3""]",2026-12-07T21:10:00Z,2026-12-07T22:30:00Z,80,planned,CHG-73834,Software upgrade,47,"Complete incident [2026-12-07T21:10:00Z, 2026-12-07T22:30:00Z) is inside approved maintenance CHG-73834 [2026-12-07T20:00:00Z, 2026-12-07T23:00:00Z)."
+INC-0013,MH3071,CL-01,ALPHA,"[""MH3071-1"", ""MH3071-2"", ""MH3071-3""]",2026-12-07T21:55:00Z,2026-12-07T23:10:00Z,75,planned,CHG-46716,Baseband replacement,42,"Complete incident [2026-12-07T21:55:00Z, 2026-12-07T23:10:00Z) is inside approved maintenance CHG-46716 [2026-12-07T21:30:00Z, 2026-12-08T00:00:00Z)."
+INC-0014,MH4826,CL-04,ALPHA,"[""MH4826-1"", ""MH4826-2"", ""MH4826-3""]",2026-12-08T00:05:00Z,2026-12-08T00:20:00Z,15,unplanned,,,9,No approved maintenance window fully contains the incident.
+INC-0015,MH1081,CL-07,CHARLIE,"[""MH1081-1"", ""MH1081-2"", ""MH1081-3""]",2026-12-08T01:00:00Z,2026-12-08T02:40:00Z,100,unplanned,,,58,No approved maintenance window fully contains the incident.
+INC-0016,MH4914,CL-07,BRAVO,"[""MH4914-2""]",2026-12-08T03:30:00Z,2026-12-08T03:40:00Z,10,unplanned,,,2,No approved maintenance window fully contains the incident.
+INC-0017,MH2815,CL-02,BRAVO,"[""MH2815-1""]",2026-12-08T07:50:00Z,2026-12-08T08:15:00Z,25,unplanned,,,5,No approved maintenance window fully contains the incident.
+INC-0018,MH1754,CL-01,BRAVO,"[""MH1754-2""]",2026-12-08T09:10:00Z,2026-12-08T09:55:00Z,45,unplanned,,,9,No approved maintenance window fully contains the incident.
+INC-0019,MH1143,CL-02,ALPHA,"[""MH1143-1""]",2026-12-08T09:55:00Z,2026-12-08T10:25:00Z,30,unplanned,,,6,No approved maintenance window fully contains the incident.
+INC-0020,MH7633,CL-08,ALPHA,"[""MH7633-1"", ""MH7633-2""]",2026-12-08T16:00:00Z,2026-12-08T16:50:00Z,50,unplanned,,,20,No approved maintenance window fully contains the incident.
+INC-0021,MH4660,CL-04,CHARLIE,"[""MH4660-1"", ""MH4660-2"", ""MH4660-3""]",2026-12-08T18:10:00Z,2026-12-08T18:40:00Z,30,unplanned,,,16,No approved maintenance window fully contains the incident.
+INC-0022,MH6616,CL-05,CHARLIE,"[""MH6616-2""]",2026-12-08T18:15:00Z,2026-12-08T18:25:00Z,10,unplanned,,,2,No approved maintenance window fully contains the incident.
+INC-0023,MH4066,CL-04,ALPHA,"[""MH4066-3""]",2026-12-08T19:00:00Z,2026-12-08T20:00:00Z,60,unplanned,,,12,No approved maintenance window fully contains the incident.
+INC-0024,MH3329,CL-01,ALPHA,"[""MH3329-1"", ""MH3329-2"", ""MH3329-3""]",2026-12-08T20:40:00Z,2026-12-08T21:20:00Z,40,planned,CHG-28564,Software upgrade,22,"Complete incident [2026-12-08T20:40:00Z, 2026-12-08T21:20:00Z) is inside approved maintenance CHG-28564 [2026-12-08T19:30:00Z, 2026-12-08T21:30:00Z)."
+INC-0025,MH4862,CL-07,BRAVO,"[""MH4862-1"", ""MH4862-2"", ""MH4862-3""]",2026-12-08T20:45:00Z,2026-12-08T21:40:00Z,55,planned,CHG-61265,Antenna swap,31,"Complete incident [2026-12-08T20:45:00Z, 2026-12-08T21:40:00Z) is inside approved maintenance CHG-61265 [2026-12-08T20:00:00Z, 2026-12-08T22:00:00Z)."
+INC-0026,MH7401,CL-02,ALPHA,"[""MH7401-1"", ""MH7401-2"", ""MH7401-3""]",2026-12-08T20:50:00Z,2026-12-08T22:10:00Z,80,planned,CHG-12426,Baseband replacement,46,"Complete incident [2026-12-08T20:50:00Z, 2026-12-08T22:10:00Z) is inside approved maintenance CHG-12426 [2026-12-08T20:00:00Z, 2026-12-08T22:30:00Z)."
+INC-0027,MH2656,CL-05,BRAVO,"[""MH2656-1""]",2026-12-08T22:15:00Z,2026-12-08T23:00:00Z,45,unplanned,,,9,No approved maintenance window fully contains the incident.

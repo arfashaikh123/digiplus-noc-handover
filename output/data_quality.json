@@ -1,0 +1,550 @@
+{
+  "handover_ref": "NOC-5900",
+  "readiness": {
+    "raw_rows": 278243,
+    "clean_readings": 272808,
+    "expected_readings": 274745,
+    "missing_readings": 1937,
+    "duplicate_groups": 5435,
+    "duplicate_rows_removed": 5435,
+    "late_rows_beyond_watermark": 0,
+    "malformed_rows": 0,
+    "out_of_range_rows": 0,
+    "post_decommission_rows": 0,
+    "empty_prb_values": 1322,
+    "invalid_prb_values": 0,
+    "counter_resets": 81,
+    "decommissioned_cells": 7,
+    "active_cells": 473,
+    "cell_down_intervals": 519,
+    "single_interval_down_runs_excluded": 9,
+    "sleeping_high_confidence": 5,
+    "sleeping_investigation": 28
+  },
+  "missing_readings_by_cell": [
+    {
+      "cell_id": "MH7314-1",
+      "site_id": "MH7314",
+      "vendor": "ALPHA",
+      "missing": 20,
+      "expected": 576,
+      "readings": 556
+    },
+    {
+      "cell_id": "MH7314-2",
+      "site_id": "MH7314",
+      "vendor": "ALPHA",
+      "missing": 19,
+      "expected": 576,
+      "readings": 557
+    },
+    {
+      "cell_id": "MH7314-3",
+      "site_id": "MH7314",
+      "vendor": "ALPHA",
+      "missing": 18,
+      "expected": 576,
+      "readings": 558
+    },
+    {
+      "cell_id": "MH6061-2",
+      "site_id": "MH6061",
+      "vendor": "ALPHA",
+      "missing": 14,
+      "expected": 576,
+      "readings": 562
+    },
+    {
+      "cell_id": "MH6061-3",
+      "site_id": "MH6061",
+      "vendor": "ALPHA",
+      "missing": 14,
+      "expected": 576,
+      "readings": 562
+    },
+    {
+      "cell_id": "MH6061-1",
+      "site_id": "MH6061",
+      "vendor": "ALPHA",
+      "missing": 13,
+      "expected": 576,
+      "readings": 563
+    },
+    {
+      "cell_id": "MH1478-2",
+      "site_id": "MH1478",
+      "vendor": "CHARLIE",
+      "missing": 11,
+      "expected": 576,
+      "readings": 565
+    },
+    {
+      "cell_id": "MH2105-1",
+      "site_id": "MH2105",
+      "vendor": "ALPHA",
+      "missing": 10,
+      "expected": 576,
+      "readings": 566
+    },
+    {
+      "cell_id": "MH3505-3",
+      "site_id": "MH3505",
+      "vendor": "ALPHA",
+      "missing": 10,
+      "expected": 576,
+      "readings": 566
+    },
+    {
+      "cell_id": "MH6118-3",
+      "site_id": "MH6118",
+      "vendor": "CHARLIE",
+      "missing": 10,
+      "expected": 576,
+      "readings": 566
+    },
+    {
+      "cell_id": "MH6616-1",
+      "site_id": "MH6616",
+      "vendor": "CHARLIE",
+      "missing": 10,
+      "expected": 576,
+      "readings": 566
+    },
+    {
+      "cell_id": "MH7759-3",
+      "site_id": "MH7759",
+      "vendor": "ALPHA",
+      "missing": 10,
+      "expected": 576,
+      "readings": 566
+    },
+    {
+      "cell_id": "MH8728-3",
+      "site_id": "MH8728",
+      "vendor": "ALPHA",
+      "missing": 10,
+      "expected": 576,
+      "readings": 566
+    },
+    {
+      "cell_id": "MH3071-3",
+      "site_id": "MH3071",
+      "vendor": "ALPHA",
+      "missing": 9,
+      "expected": 576,
+      "readings": 567
+    },
+    {
+      "cell_id": "MH3276-2",
+      "site_id": "MH3276",
+      "vendor": "BRAVO",
+      "missing": 9,
+      "expected": 576,
+      "readings": 567
+    },
+    {
+      "cell_id": "MH4418-1",
+      "site_id": "MH4418",
+      "vendor": "ALPHA",
+      "missing": 9,
+      "expected": 576,
+      "readings": 567
+    },
+    {
+      "cell_id": "MH7093-1",
+      "site_id": "MH7093",
+      "vendor": "CHARLIE",
+      "missing": 9,
+      "expected": 576,
+      "readings": 567
+    },
+    {
+      "cell_id": "MH7120-3",
+      "site_id": "MH7120",
+      "vendor": "ALPHA",
+      "missing": 9,
+      "expected": 576,
+      "readings": 567
+    },
+    {
+      "cell_id": "MH7731-1",
+      "site_id": "MH7731",
+      "vendor": "ALPHA",
+      "missing": 9,
+      "expected": 576,
+      "readings": 567
+    },
+    {
+      "cell_id": "MH8005-3",
+      "site_id": "MH8005",
+      "vendor": "BRAVO",
+      "missing": 9,
+      "expected": 576,
+      "readings": 567
+    },
+    {
+      "cell_id": "MH2399-2",
+      "site_id": "MH2399",
+      "vendor": "ALPHA",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH2960-1",
+      "site_id": "MH2960",
+      "vendor": "CHARLIE",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH4826-3",
+      "site_id": "MH4826",
+      "vendor": "ALPHA",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH6440-2",
+      "site_id": "MH6440",
+      "vendor": "ALPHA",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH6920-2",
+      "site_id": "MH6920",
+      "vendor": "BRAVO",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH6936-1",
+      "site_id": "MH6936",
+      "vendor": "ALPHA",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH7130-2",
+      "site_id": "MH7130",
+      "vendor": "BRAVO",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH8030-1",
+      "site_id": "MH8030",
+      "vendor": "ALPHA",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH8685-2",
+      "site_id": "MH8685",
+      "vendor": "ALPHA",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH8825-3",
+      "site_id": "MH8825",
+      "vendor": "ALPHA",
+      "missing": 8,
+      "expected": 576,
+      "readings": 568
+    },
+    {
+      "cell_id": "MH1281-3",
+      "site_id": "MH1281",
+      "vendor": "CHARLIE",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH1999-2",
+      "site_id": "MH1999",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH2196-3",
+      "site_id": "MH2196",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH2219-2",
+      "site_id": "MH2219",
+      "vendor": "BRAVO",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH2815-2",
+      "site_id": "MH2815",
+      "vendor": "BRAVO",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH2992-2",
+      "site_id": "MH2992",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH3113-2",
+      "site_id": "MH3113",
+      "vendor": "CHARLIE",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH3341-2",
+      "site_id": "MH3341",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH3632-2",
+      "site_id": "MH3632",
+      "vendor": "BRAVO",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4437-1",
+      "site_id": "MH4437",
+      "vendor": "CHARLIE",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4660-2",
+      "site_id": "MH4660",
+      "vendor": "CHARLIE",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4878-2",
+      "site_id": "MH4878",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4886-3",
+      "site_id": "MH4886",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4901-1",
+      "site_id": "MH4901",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4901-2",
+      "site_id": "MH4901",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4914-3",
+      "site_id": "MH4914",
+      "vendor": "BRAVO",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4939-1",
+      "site_id": "MH4939",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4939-2",
+      "site_id": "MH4939",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH4998-1",
+      "site_id": "MH4998",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    },
+    {
+      "cell_id": "MH5326-1",
+      "site_id": "MH5326",
+      "vendor": "ALPHA",
+      "missing": 7,
+      "expected": 576,
+      "readings": 569
+    }
+  ],
+  "duplicate_groups_by_cell": [
+    {
+      "cell_id": "MH4932-2",
+      "duplicate_groups": 23,
+      "extra_rows": 23
+    },
+    {
+      "cell_id": "MH5942-2",
+      "duplicate_groups": 23,
+      "extra_rows": 23
+    },
+    {
+      "cell_id": "MH8946-2",
+      "duplicate_groups": 22,
+      "extra_rows": 22
+    },
+    {
+      "cell_id": "MH2509-2",
+      "duplicate_groups": 21,
+      "extra_rows": 21
+    },
+    {
+      "cell_id": "MH3071-3",
+      "duplicate_groups": 20,
+      "extra_rows": 20
+    },
+    {
+      "cell_id": "MH9711-3",
+      "duplicate_groups": 20,
+      "extra_rows": 20
+    },
+    {
+      "cell_id": "MH3149-2",
+      "duplicate_groups": 19,
+      "extra_rows": 19
+    },
+    {
+      "cell_id": "MH3914-2",
+      "duplicate_groups": 19,
+      "extra_rows": 19
+    },
+    {
+      "cell_id": "MH4406-1",
+      "duplicate_groups": 19,
+      "extra_rows": 19
+    },
+    {
+      "cell_id": "MH5881-2",
+      "duplicate_groups": 19,
+      "extra_rows": 19
+    },
+    {
+      "cell_id": "MH7735-3",
+      "duplicate_groups": 19,
+      "extra_rows": 19
+    },
+    {
+      "cell_id": "MH8685-3",
+      "duplicate_groups": 19,
+      "extra_rows": 19
+    },
+    {
+      "cell_id": "MH2219-3",
+      "duplicate_groups": 18,
+      "extra_rows": 18
+    },
+    {
+      "cell_id": "MH2626-1",
+      "duplicate_groups": 18,
+      "extra_rows": 18
+    },
+    {
+      "cell_id": "MH2670-3",
+      "duplicate_groups": 18,
+      "extra_rows": 18
+    },
+    {
+      "cell_id": "MH4660-3",
+      "duplicate_groups": 18,
+      "extra_rows": 18
+    },
+    {
+      "cell_id": "MH5225-1",
+      "duplicate_groups": 18,
+      "extra_rows": 18
+    },
+    {
+      "cell_id": "MH5597-1",
+      "duplicate_groups": 18,
+      "extra_rows": 18
+    },
+    {
+      "cell_id": "MH6477-2",
+      "duplicate_groups": 18,
+      "extra_rows": 18
+    },
+    {
+      "cell_id": "MH6936-1",
+      "duplicate_groups": 18,
+      "extra_rows": 18
+    }
+  ],
+  "interval_totals": {
+    "available_cell_intervals": 272289,
+    "down_cell_intervals": 519,
+    "missing_cell_intervals": 1937,
+    "decommissioned_cell_intervals": 1735
+  },
+  "explanations": {
+    "duplicates": "One reading per (cell_id, ts). Highest ingest_seq wins.",
+    "late_rows": "Rows older than max_event_ts - 2h are recorded as exceptions; analytics are replayed from final grids.",
+    "missing": "A missing row is unknown, never converted to avail_sec=0.",
+    "prb": "CHARLIE normalised x100; empty/invalid PRB excluded from the mean, readings retained.",
+    "decommissioned": "Expected silence after decommissioned_at is excluded from outages and sleeping detection.",
+    "single_down_intervals": "One isolated down interval is displayed but is not an R5 incident."
+  },
+  "cells": {
+    "total": 480,
+    "active": 473,
+    "decommissioned": 7,
+    "sites": 160,
+    "clusters": 8,
+    "vendors": 3
+  }
+}
