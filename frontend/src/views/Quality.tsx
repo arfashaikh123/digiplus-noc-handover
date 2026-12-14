@@ -49,9 +49,9 @@ export default function Quality() {
                   ["PRB missing", readiness.empty_prb_values],
                   ["PRB invalid", readiness.invalid_prb_values],
                 ].map(([label, value]) => (
-                  <div key={String(label)} className="flex items-center justify-between rounded-md border border-line/60 bg-ink/40 px-2 py-1.5">
-                    <dt className="text-slate-400">{label}</dt>
-                    <dd className="font-mono text-slate-100">{num(Number(value))}</dd>
+                  <div key={String(label)} className="flex items-center justify-between rounded-md border border-line/60 bg-white/40 px-2 py-1.5">
+                    <dt className="text-slate-500">{label}</dt>
+                    <dd className="font-mono text-slate-800">{num(Number(value))}</dd>
                   </div>
                 ))}
               </dl>
@@ -59,7 +59,7 @@ export default function Quality() {
                 {Object.entries(data.interval_totals).map(([key, value]) => (
                   <div key={key} className="rounded-md border border-line/60 px-2 py-1.5">
                     <p className="text-[9.5px] uppercase tracking-wider text-slate-500">{key.replaceAll("_", " ")}</p>
-                    <p className="mt-0.5 font-mono text-sm text-slate-200">{num(value)}</p>
+                    <p className="mt-0.5 font-mono text-sm text-slate-700">{num(value)}</p>
                   </div>
                 ))}
               </div>
@@ -68,9 +68,9 @@ export default function Quality() {
             <Card title="Rule explanations" icon={<ScrollText size={14} />}>
               <ul className="space-y-2 text-[11.5px] leading-relaxed">
                 {Object.entries(data.explanations).map(([rule, text]) => (
-                  <li key={rule} className="rounded-md border border-line/60 bg-ink/30 px-2.5 py-2">
+                  <li key={rule} className="rounded-md border border-line/60 bg-white/30 px-2.5 py-2">
                     <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-cyan/80">{rule.replaceAll("_", " ")}</p>
-                    <p className="text-slate-400">{text}</p>
+                    <p className="text-slate-500">{text}</p>
                   </li>
                 ))}
               </ul>
@@ -88,7 +88,7 @@ export default function Quality() {
                         <tr key={row.cell_id} className="hover:bg-panel2/60">
                           <td className="td font-mono text-cyan">{row.cell_id}</td>
                           <td className="td">{row.site_id}</td>
-                          <td className="td text-slate-400">{row.vendor}</td>
+                          <td className="td text-slate-500">{row.vendor}</td>
                           <td className="td text-right font-mono text-amberx">{num(row.missing)}</td>
                           <td className="td text-right font-mono">{num(row.expected)}</td>
                         </tr>
@@ -109,7 +109,7 @@ export default function Quality() {
                         <tr key={row.cell_id} className="hover:bg-panel2/60">
                           <td className="td font-mono text-cyan">{row.cell_id}</td>
                           <td className="td text-right font-mono">{num(row.duplicate_groups)}</td>
-                          <td className="td text-right font-mono text-slate-400">{num(row.extra_rows)}</td>
+                          <td className="td text-right font-mono text-slate-500">{num(row.extra_rows)}</td>
                         </tr>
                       ))}
                     </tbody>

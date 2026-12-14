@@ -24,3 +24,6 @@ data/uploads/
 Thumbs.db
 .vscode/
 .idea/
+
+# Frontend build info
+frontend/*.tsbuildinfo

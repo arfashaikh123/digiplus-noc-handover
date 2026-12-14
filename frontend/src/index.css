@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
@@ -15,12 +15,12 @@ body,
 }
 
 body {
-  @apply bg-ink text-slate-200 antialiased;
+  @apply bg-ink text-slate-700 antialiased;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   background-image:
-    radial-gradient(980px 520px at 6% -12%, rgba(47, 59, 255, 0.22), transparent 60%),
-    radial-gradient(860px 480px at 96% -6%, rgba(124, 58, 237, 0.2), transparent 58%),
-    radial-gradient(700px 420px at 55% 112%, rgba(217, 70, 239, 0.08), transparent 60%);
+    radial-gradient(980px 520px at 6% -12%, rgba(47, 59, 255, 0.14), transparent 60%),
+    radial-gradient(860px 480px at 96% -6%, rgba(124, 58, 237, 0.15), transparent 58%),
+    radial-gradient(700px 420px at 55% 112%, rgba(192, 38, 211, 0.07), transparent 60%);
   background-attachment: fixed;
 }
 
@@ -29,54 +29,54 @@ body {
   height: 9px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2c2960;
+  background: #b9b4e6;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4c47a3;
+  background: #8f89d8;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
 ::selection {
-  background: rgba(124, 58, 237, 0.45);
+  background: rgba(124, 58, 237, 0.28);
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-white/[0.07] bg-panel/85 shadow-card backdrop-blur-md;
-    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 42%);
+    @apply rounded-2xl border border-line/70 bg-panel shadow-card;
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%);
   }
   .card-title {
-    @apply text-[10.5px] font-semibold uppercase tracking-[0.18em] text-slate-400;
+    @apply text-[10.5px] font-semibold uppercase tracking-[0.18em] text-slate-500;
   }
   .stat {
-    @apply font-display text-[26px] font-semibold leading-none text-slate-50 tabular-nums tracking-tight;
+    @apply font-display text-[26px] font-semibold leading-none text-slate-900 tabular-nums tracking-tight;
   }
   .badge {
     @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider;
   }
   .input {
-    @apply rounded-lg border border-line bg-ink/70 px-2.5 py-1.5 text-sm text-slate-200 outline-none transition focus:border-brand-purple/70 focus:ring-2 focus:ring-brand-purple/25;
+    @apply rounded-lg border border-line bg-white/80 px-2.5 py-1.5 text-sm text-slate-800 outline-none transition focus:border-brand-purple/70 focus:ring-2 focus:ring-brand-purple/25;
   }
   .btn {
-    @apply inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel2 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-brand-purple/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-line bg-white/70 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-brand-purple/60 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-primary {
     @apply border-transparent bg-brand-gradient text-white shadow-glow hover:brightness-110 hover:text-white;
   }
   .th {
-    @apply sticky top-0 z-10 bg-panel2/95 px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 backdrop-blur;
+    @apply sticky top-0 z-10 bg-panel2/95 px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 backdrop-blur;
   }
   .td {
-    @apply whitespace-nowrap border-t border-white/[0.05] px-3 py-2 text-[12.5px] text-slate-300;
+    @apply whitespace-nowrap border-t border-line/50 px-3 py-2 text-[12.5px] text-slate-700;
   }
   .chip {
-    @apply rounded-md border border-line px-2 py-0.5 text-[11px] text-slate-300;
+    @apply rounded-md border border-line px-2 py-0.5 text-[11px] text-slate-700;
   }
   .brand-text {
-    background: linear-gradient(92deg, #7dd3fc 0%, #a78bfa 45%, #e879f9 100%);
+    background: linear-gradient(92deg, #2563eb 0%, #7c3aed 48%, #c026d3 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

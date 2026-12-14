@@ -19,7 +19,7 @@ function IncidentDetail({ incidentId, onClose }: { incidentId: string; onClose: 
     <Card
       title={`Incident ${incidentId}`}
       icon={<ShieldAlert size={14} />}
-      right={<button onClick={onClose} className="rounded-md border border-line p-1 text-slate-400 hover:text-white"><X size={13} /></button>}
+      right={<button onClick={onClose} className="rounded-md border border-line p-1 text-slate-500 hover:text-slate-900"><X size={13} /></button>}
       pad={false}
     >
       {detail.loading && <Loading />}
@@ -28,14 +28,14 @@ function IncidentDetail({ incidentId, onClose }: { incidentId: string; onClose: 
         <div className="space-y-3 p-4">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={incident.classification === "planned" ? "warn" : "bad"}>{incident.classification}</Badge>
-            <span className="font-mono text-sm text-white">{incident.site_id}</span>
+            <span className="font-mono text-sm font-semibold text-slate-900">{incident.site_id}</span>
             <span className="text-[11px] text-slate-500">{incident.cluster} · {incident.vendor}</span>
           </div>
           <div className="grid grid-cols-2 gap-2 text-[11.5px]">
-            <div><p className="card-title">Start (UTC)</p><p className="mt-0.5 font-mono text-slate-200">{clock(incident.start_utc)}</p></div>
-            <div><p className="card-title">End (UTC)</p><p className="mt-0.5 font-mono text-slate-200">{clock(incident.end_utc)}</p></div>
-            <div><p className="card-title">Duration</p><p className="mt-0.5 font-mono text-slate-200">{incident.duration_minutes} min</p></div>
-            <div><p className="card-title">Cell intervals</p><p className="mt-0.5 font-mono text-slate-200">{incident.cell_interval_count}</p></div>
+            <div><p className="card-title">Start (UTC)</p><p className="mt-0.5 font-mono text-slate-700">{clock(incident.start_utc)}</p></div>
+            <div><p className="card-title">End (UTC)</p><p className="mt-0.5 font-mono text-slate-700">{clock(incident.end_utc)}</p></div>
+            <div><p className="card-title">Duration</p><p className="mt-0.5 font-mono text-slate-700">{incident.duration_minutes} min</p></div>
+            <div><p className="card-title">Cell intervals</p><p className="mt-0.5 font-mono text-slate-700">{incident.cell_interval_count}</p></div>
           </div>
           <div>
             <p className="card-title mb-1">Affected cells</p>
@@ -43,9 +43,9 @@ function IncidentDetail({ incidentId, onClose }: { incidentId: string; onClose: 
               {incident.affected_cell_ids.map((cell) => <span key={cell} className="chip font-mono">{cell}</span>)}
             </div>
           </div>
-          <div className="rounded-lg border border-line bg-ink/40 p-2.5">
+          <div className="rounded-lg border border-line bg-white/40 p-2.5">
             <p className="card-title mb-1">R6 classification evidence</p>
-            <p className="text-[11.5px] leading-relaxed text-slate-300">{incident.explanation}</p>
+            <p className="text-[11.5px] leading-relaxed text-slate-600">{incident.explanation}</p>
           </div>
           <div>
             <p className="card-title mb-1">Maintenance windows at this site</p>
@@ -54,7 +54,7 @@ function IncidentDetail({ incidentId, onClose }: { incidentId: string; onClose: 
                 {detail.data.maintenance_windows.map((window) => (
                   <div key={window.ticket} className="rounded-md border border-amberx/25 bg-amberx/5 px-2 py-1.5 text-[11px]">
                     <p className="font-mono text-amberx">{window.ticket} · {window.activity}</p>
-                    <p className="text-slate-400">{window.start_ist} → {window.end_ist} IST</p>
+                    <p className="text-slate-500">{window.start_ist} → {window.end_ist} IST</p>
                   </div>
                 ))}
               </div>

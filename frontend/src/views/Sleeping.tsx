@@ -38,7 +38,7 @@ export default function Sleeping() {
             <div className="h-56">
               <ResponsiveContainer>
                 <BarChart data={chart} margin={{ top: 6, right: 10, left: 4, bottom: 0 }}>
-                  <CartesianGrid stroke="#16233a" strokeDasharray="3 4" vertical={false} />
+                  <CartesianGrid stroke="#ddd8f8" strokeDasharray="3 4" vertical={false} />
                   <XAxis dataKey="cell" {...chartAxis} tickLine={false} axisLine={false} />
                   <YAxis {...chartAxis} tickLine={false} axisLine={false} width={62} tickFormatter={(value: number) => `${num(value)} MB`} />
                   <Tooltip {...tooltipStyle} formatter={(value: number, name: string) => [`${num(value, 2)} MB`, name === "baseline" ? "Day-1 baseline" : "Day 2 actual"]} />
@@ -54,13 +54,13 @@ export default function Sleeping() {
               <Card key={candidate.cell_id} title={`${candidate.cell_id} · ${candidate.site_id}`} icon={<MoonStar size={14} />} right={<Badge tone="good">score {num(candidate.confidence_score, 1)}</Badge>}>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-[11.5px] lg:grid-cols-3">
                   <div><p className="card-title">Reduction</p><p className="mt-0.5 font-mono text-sm text-moss">{pct(candidate.reduction_pct)}</p></div>
-                  <div><p className="card-title">Availability</p><p className="mt-0.5 font-mono text-sm text-slate-200">{pct(candidate.availability_pct)}</p></div>
-                  <div><p className="card-title">Duration</p><p className="mt-0.5 font-mono text-sm text-slate-200">{num(candidate.duration_minutes)}m</p></div>
+                  <div><p className="card-title">Availability</p><p className="mt-0.5 font-mono text-sm text-slate-700">{pct(candidate.availability_pct)}</p></div>
+                  <div><p className="card-title">Duration</p><p className="mt-0.5 font-mono text-sm text-slate-700">{num(candidate.duration_minutes)}m</p></div>
                   <div className="col-span-2 lg:col-span-3">
                     <p className="card-title">Window (UTC)</p>
-                    <p className="mt-0.5 font-mono text-[11px] text-slate-300">{clock(candidate.anomaly_start_utc)} → {clock(candidate.anomaly_end_utc)}</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-slate-600">{clock(candidate.anomaly_start_utc)} → {clock(candidate.anomaly_end_utc)}</p>
                   </div>
-                  <div className="col-span-2 lg:col-span-3"><p className="text-slate-400">{candidate.explanation}</p></div>
+                  <div className="col-span-2 lg:col-span-3"><p className="text-slate-500">{candidate.explanation}</p></div>
                 </div>
               </Card>
             ))}
@@ -76,7 +76,7 @@ export default function Sleeping() {
               <tbody>
                 {investigation.map((candidate) => (
                   <tr key={candidate.candidate_id} className="hover:bg-panel2/60">
-                    <td className="td font-mono text-[10.5px] text-slate-400">{candidate.candidate_id}</td>
+                    <td className="td font-mono text-[10.5px] text-slate-500">{candidate.candidate_id}</td>
                     <td className="td font-mono text-cyan">{candidate.cell_id}</td>
                     <td className="td">{candidate.cluster}</td>
                     <td className="td font-mono text-[10.5px]">{clock(candidate.anomaly_start_utc)}</td>

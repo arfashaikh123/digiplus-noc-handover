@@ -77,8 +77,8 @@ export function DigiLogo({ className = "h-7" }: { className?: string }) {
 /** The DigiPlus "wheel of vivid colours" — a slowly rotating conic donut. */
 export function BrandWheel({ className = "h-24 w-24", inner = "bg-panel" }: { className?: string; inner?: string }) {
   return (
-    <div className={cn("brand-wheel animate-spin-slow rounded-full p-[26%]", className)} aria-hidden>
-      <div className={cn("h-full w-full rounded-full", inner)} />
+    <div className={cn("brand-wheel animate-spin-slow relative shrink-0 rounded-full", className)} aria-hidden>
+      <div className={cn("absolute inset-[27%] rounded-full", inner)} />
     </div>
   );
 }
@@ -99,7 +99,7 @@ export function Card({ title, icon, right, children, className = "", pad = true 
       className={`card ${className}`}
     >
       {(title || right) && (
-        <header className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-2.5">
+        <header className="flex items-center justify-between gap-3 border-b border-slate-900/[0.06] px-4 py-2.5">
           <div className="flex items-center gap-2">
             {icon && <span className="text-brand-sky/90">{icon}</span>}
             {title && <h2 className="card-title">{title}</h2>}
@@ -123,14 +123,14 @@ export function Stat({ label, value, hint, tone = "default", icon, numericValue,
   numericSuffix?: string;
 }) {
   const tones: Record<string, string> = {
-    default: "text-slate-50",
+    default: "text-slate-900",
     good: "text-moss",
     warn: "text-amberx",
     bad: "text-rose-300",
     cyan: "text-brand-sky",
   };
   const accents: Record<string, string> = {
-    default: "from-white/25",
+    default: "from-slate-400/70",
     good: "from-moss/70",
     warn: "from-amberx/70",
     bad: "from-danger/70",
@@ -198,7 +198,7 @@ export function Loading({ label = "Loading telemetry" }: { label?: string }) {
 
 export function ErrorBox({ error }: { error: string }) {
   return (
-    <div className="flex items-start gap-2 rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-rose-200">
+    <div className="flex items-start gap-2 rounded-xl border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-rose-700">
       <AlertTriangle size={14} className="mt-0.5 shrink-0 text-danger" />
       <span className="break-words">{error}</span>
     </div>
@@ -206,27 +206,27 @@ export function ErrorBox({ error }: { error: string }) {
 }
 
 export const chartAxis = {
-  stroke: "#3b3970",
-  tick: { fill: "#8b8bb8", fontSize: 10 },
+  stroke: "#c7c3f0",
+  tick: { fill: "#6b6390", fontSize: 10 },
 };
 
 export const tooltipStyle = {
   contentStyle: {
-    background: "#100e2b",
-    border: "1px solid rgba(124,58,237,0.4)",
+    background: "#f6f5ff",
+    border: "1px solid rgba(124,58,237,0.35)",
     borderRadius: 10,
     fontSize: 12,
-    color: "#e2e8f0",
-    boxShadow: "0 14px 40px -14px rgba(124,58,237,0.6)",
+    color: "#334155",
+    boxShadow: "0 14px 36px -16px rgba(109,40,217,0.45)",
   },
-  labelStyle: { color: "#a5a3d9", fontSize: 11 },
+  labelStyle: { color: "#6b6390", fontSize: 11 },
 };
 
 export function SectionHeader({ title, subtitle, right }: { title: string; subtitle: string; right?: ReactNode }) {
   return (
     <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="font-display text-[22px] font-semibold tracking-tight text-white">{title}</h1>
+        <h1 className="font-display text-[22px] font-semibold tracking-tight text-slate-900">{title}</h1>
         <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-slate-500">{subtitle}</p>
       </div>
       {right}

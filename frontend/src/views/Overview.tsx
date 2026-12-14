@@ -62,14 +62,14 @@ export default function Overview() {
       />
 
       <div className="relative overflow-hidden rounded-2xl border border-brand-purple/25 bg-brand-soft px-5 py-4 shadow-glow">
-        <BrandWheel className="pointer-events-none absolute -bottom-20 right-6 h-44 w-44 p-[26%] opacity-25" inner="bg-[#171238]" />
+        <BrandWheel className="pointer-events-none absolute -bottom-20 right-6 h-44 w-44 opacity-25" inner="bg-[#e6e3ff]" />
         <div className="relative flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-xl">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-sky">DigiPlus digital entertainment</p>
-            <h2 className="mt-1 font-display text-lg font-semibold text-white">
+            <h2 className="mt-1 font-display text-lg font-semibold text-slate-900">
               Keeping <span className="brand-text">BingoPlus, ArenaPlus &amp; friends</span> live, all night.
             </h2>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">
+            <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">
               This 48-hour RAN feed is the network underneath DigiPlus&apos;s platforms. Every incident below is
               traffic or downtime players would actually feel.
             </p>
@@ -78,7 +78,7 @@ export default function Overview() {
             {PLATFORMS.map((platform) => {
               const Icon = platform.icon;
               return (
-                <span key={platform.name} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-ink/50 px-2.5 py-1 text-[11px] font-medium text-slate-200">
+                <span key={platform.name} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/60 px-2.5 py-1 text-[11px] font-medium text-slate-700">
                   <Icon size={12} className={platform.tone} />
                   {platform.name}
                 </span>
@@ -109,7 +109,7 @@ export default function Overview() {
                       <stop offset="100%" stopColor="#2f3bff" stopOpacity={0.03} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="#16233a" strokeDasharray="3 4" vertical={false} />
+                  <CartesianGrid stroke="#ddd8f8" strokeDasharray="3 4" vertical={false} />
                   <XAxis dataKey="label" {...chartAxis} interval={23} tickLine={false} axisLine={false} />
                   <YAxis {...chartAxis} tickLine={false} axisLine={false} width={54} />
                   <Tooltip {...tooltipStyle} formatter={(value: number) => [`${num(value, 2)} GB`, "Traffic"]} />
@@ -131,14 +131,14 @@ export default function Overview() {
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-mono text-2xl font-semibold text-white">{num(data.incidents.total)}</span>
+              <span className="font-mono text-2xl font-semibold text-slate-900">{num(data.incidents.total)}</span>
               <span className="text-[10px] uppercase tracking-widest text-slate-500">site incidents</span>
             </div>
           </div>
           <div className="mt-2 space-y-1.5 text-[11.5px]">
-            <div className="flex items-center justify-between"><span className="text-slate-400">Unplanned</span><span className="font-mono text-danger">{num(data.incidents.unplanned)}</span></div>
-            <div className="flex items-center justify-between"><span className="text-slate-400">Planned</span><span className="font-mono text-amberx">{num(data.incidents.planned)}</span></div>
-            <div className="flex items-center justify-between"><span className="text-slate-400">Missing readings</span><span className="font-mono text-slate-300">{num(data.cards.missing_readings)}</span></div>
+            <div className="flex items-center justify-between"><span className="text-slate-500">Unplanned</span><span className="font-mono text-danger">{num(data.incidents.unplanned)}</span></div>
+            <div className="flex items-center justify-between"><span className="text-slate-500">Planned</span><span className="font-mono text-amberx">{num(data.incidents.planned)}</span></div>
+            <div className="flex items-center justify-between"><span className="text-slate-500">Missing readings</span><span className="font-mono text-slate-600">{num(data.cards.missing_readings)}</span></div>
           </div>
         </Card>
       </div>
@@ -149,7 +149,7 @@ export default function Overview() {
             {prb.loading ? <Loading /> : (
               <ResponsiveContainer>
                 <LineChart data={prbSeries} margin={{ top: 6, right: 8, left: -18, bottom: 0 }}>
-                  <CartesianGrid stroke="#16233a" strokeDasharray="3 4" vertical={false} />
+                  <CartesianGrid stroke="#ddd8f8" strokeDasharray="3 4" vertical={false} />
                   <XAxis dataKey="label" {...chartAxis} interval={47} tickLine={false} axisLine={false} />
                   <YAxis domain={[0, 100]} {...chartAxis} tickLine={false} axisLine={false} width={44} />
                   <Tooltip {...tooltipStyle} formatter={(value: number) => [`${num(value, 2)}%`, "PRB"]} />
@@ -165,7 +165,7 @@ export default function Overview() {
             {vendors.loading ? <Loading /> : (
               <ResponsiveContainer>
                 <BarChart data={vendors.data ?? []} margin={{ top: 6, right: 8, left: -18, bottom: 0 }}>
-                  <CartesianGrid stroke="#16233a" strokeDasharray="3 4" vertical={false} />
+                  <CartesianGrid stroke="#ddd8f8" strokeDasharray="3 4" vertical={false} />
                   <XAxis dataKey="name" {...chartAxis} tickLine={false} axisLine={false} />
                   <YAxis {...chartAxis} tickLine={false} axisLine={false} width={56} />
                   <Tooltip {...tooltipStyle} formatter={(value: number) => [`${num(value, 2)} GB`, "Traffic"]} />
@@ -208,7 +208,7 @@ export default function Overview() {
                     <td className="td font-mono text-[11px]">{clock(incident.start_utc)} → {clock(incident.end_utc)}</td>
                     <td className="td text-right font-mono">{num(incident.duration_minutes)}m</td>
                     <td className="td">{incident.classification === "planned" ? <Badge tone="warn">planned</Badge> : <Badge tone="bad">unplanned</Badge>}</td>
-                    <td className="td max-w-[380px] truncate text-slate-400" title={incident.explanation}>{incident.maintenance_ticket ?? incident.explanation}</td>
+                    <td className="td max-w-[380px] truncate text-slate-500" title={incident.explanation}>{incident.maintenance_ticket ?? incident.explanation}</td>
                   </tr>
                 ))}
               </tbody>

@@ -4,25 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        // DigiPlus brand (2024 identity by Landor): deep violet + electric blue
-        // with a sky accent taken from the "plus" mark.
-        ink: "#05050f",
-        panel: "#0b0a1f",
-        panel2: "#12102a",
-        line: "#26244d",
+        // Light-but-tinted DigiPlus theme: lavender mist surfaces (never pure white),
+        // deep violet + electric blue brand accents, sky-700 for readable "cyan" text.
+        ink: "#e9e8f8",
+        panel: "#f6f5ff",
+        panel2: "#e6e3ff",
+        line: "#cfcbf2",
         brand: {
           violet: "#6d28d9",
           purple: "#7c3aed",
           indigo: "#4f46e5",
           blue: "#2f3bff",
-          sky: "#38bdf8",
-          magenta: "#d946ef",
+          sky: "#0284c7",
+          magenta: "#c026d3",
         },
-        // Legacy semantic aliases used across views
-        moss: "#34d399",
-        cyan: "#38bdf8",
-        amberx: "#fbbf24",
-        danger: "#fb7185",
+        // Legacy semantic aliases used across views (tuned for light surfaces)
+        moss: "#047857",
+        cyan: "#0369a1",
+        amberx: "#b45309",
+        danger: "#e11d48",
       },
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
@@ -30,12 +30,12 @@ export default {
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(124,58,237,0.18), 0 14px 44px -18px rgba(124,58,237,0.55)",
-        card: "0 10px 34px -16px rgba(0,0,0,0.65)",
+        glow: "0 0 0 1px rgba(124,58,237,0.16), 0 14px 36px -18px rgba(109,40,217,0.45)",
+        card: "0 8px 28px -16px rgba(76,29,149,0.22)",
       },
       backgroundImage: {
-        "brand-gradient": "linear-gradient(100deg, #2f3bff 0%, #6d28d9 48%, #d946ef 105%)",
-        "brand-soft": "linear-gradient(120deg, rgba(47,59,255,0.16), rgba(124,58,237,0.14) 55%, rgba(217,70,239,0.10))",
+        "brand-gradient": "linear-gradient(100deg, #2f3bff 0%, #6d28d9 48%, #c026d3 105%)",
+        "brand-soft": "linear-gradient(120deg, rgba(47,59,255,0.14), rgba(124,58,237,0.13) 55%, rgba(192,38,211,0.10))",
       },
       animation: {
         "spin-slow": "spin 14s linear infinite",

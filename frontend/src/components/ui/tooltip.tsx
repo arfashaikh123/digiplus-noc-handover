@@ -15,7 +15,7 @@ const Content = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 max-w-[260px] overflow-hidden rounded-lg border border-brand-purple/30 bg-panel px-2.5 py-1.5 text-[11px] leading-snug text-slate-200 shadow-glow",
+        "z-50 max-w-[260px] overflow-hidden rounded-lg border border-brand-purple/30 bg-panel px-2.5 py-1.5 text-[11px] leading-snug text-slate-700 shadow-glow",
         className,
       )}
       {...props}

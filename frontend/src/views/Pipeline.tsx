@@ -19,9 +19,9 @@ function MetricGrid({ metrics }: { metrics: RunMetrics }) {
         ["Throughput", `${num(metrics.rows_per_second, 0)}/s`],
         ["Peak memory", `${num(metrics.peak_memory_mb, 1)} MB`],
       ].map(([label, value]) => (
-        <div key={label} className="rounded-md border border-line/60 bg-ink/40 px-2 py-1.5">
+        <div key={label} className="rounded-md border border-line/60 bg-white/40 px-2 py-1.5">
           <p className="text-[9.5px] uppercase tracking-wider text-slate-500">{label}</p>
-          <p className="mt-0.5 font-mono text-sm text-slate-100">{value}</p>
+          <p className="mt-0.5 font-mono text-sm text-slate-800">{value}</p>
         </div>
       ))}
     </div>
@@ -92,11 +92,11 @@ export default function Pipeline() {
             <div className="space-y-3">
               <MetricGrid metrics={runs.data.current} />
               <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
-                <span>policy: <span className="font-mono text-slate-300">{runs.data.current.first_reading_policy ?? "zero"}</span></span>
+                <span>policy: <span className="font-mono text-slate-600">{runs.data.current.first_reading_policy ?? "zero"}</span></span>
                 <span>·</span>
-                <span>finished: <span className="font-mono text-slate-300">{clock(runs.data.current.finished_at)}</span></span>
+                <span>finished: <span className="font-mono text-slate-600">{clock(runs.data.current.finished_at)}</span></span>
                 <span>·</span>
-                <span>workers: <span className="font-mono text-slate-300">{runs.data.current.workers}</span></span>
+                <span>workers: <span className="font-mono text-slate-600">{runs.data.current.workers}</span></span>
               </div>
             </div>
           ) : <Empty>No run recorded yet.</Empty>}
@@ -104,17 +104,17 @@ export default function Pipeline() {
 
         <Card title="Run / upload a new feed" icon={<UploadCloud size={14} />}>
           <div className="space-y-3">
-            <div className="rounded-lg border border-dashed border-line bg-ink/40 p-3">
+            <div className="rounded-lg border border-dashed border-line bg-white/40 p-3">
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">CSV replacement (optional)</p>
               <div className="space-y-1.5">
                 {(["kpi", "cells", "maintenance"] as const).map((key) => (
                   <label key={key} className="flex items-center justify-between gap-2 text-[11.5px]">
-                    <span className="font-mono text-slate-400">{key === "kpi" ? "kpi_5min.csv" : `${key}.csv`}</span>
+                    <span className="font-mono text-slate-500">{key === "kpi" ? "kpi_5min.csv" : `${key}.csv`}</span>
                     <input
                       type="file"
                       accept=".csv,text/csv"
                       onChange={(event) => setFiles((current) => ({ ...current, [key]: event.target.files?.[0] }))}
-                      className="max-w-[210px] text-[10.5px] text-slate-400 file:mr-1.5 file:rounded file:border file:border-line file:bg-panel2 file:px-1.5 file:py-0.5 file:text-[10.5px] file:text-slate-300"
+                      className="max-w-[210px] text-[10.5px] text-slate-500 file:mr-1.5 file:rounded file:border file:border-line file:bg-panel2 file:px-1.5 file:py-0.5 file:text-[10.5px] file:text-slate-600"
                     />
                   </label>
                 ))}
@@ -149,7 +149,7 @@ export default function Pipeline() {
               <div className="h-48">
                 <ResponsiveContainer>
                   <BarChart data={benchmarkBars} margin={{ top: 6, right: 10, left: -18, bottom: 0 }}>
-                    <CartesianGrid stroke="#16233a" strokeDasharray="3 4" vertical={false} />
+                    <CartesianGrid stroke="#ddd8f8" strokeDasharray="3 4" vertical={false} />
                     <XAxis dataKey="name" {...chartAxis} tickLine={false} axisLine={false} />
                     <YAxis {...chartAxis} tickLine={false} axisLine={false} width={46} unit="s" />
                     <Tooltip {...tooltipStyle} formatter={(value: number) => [`${num(value, 2)} s`, "Wall clock"]} />

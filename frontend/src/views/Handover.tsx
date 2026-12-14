@@ -98,10 +98,10 @@ export default function Handover() {
                     return (
                       <tr key={ref} className="hover:bg-panel2/50">
                         <td className="td font-mono font-semibold text-cyan">{ref}</td>
-                        <td className="td whitespace-normal text-slate-300">{label}</td>
+                        <td className="td whitespace-normal text-slate-600">{label}</td>
                         <td className="td whitespace-normal text-[10.5px] text-slate-500">{rule}</td>
                         <td className="td text-right">
-                          {isPending ? <Badge tone="warn">PENDING</Badge> : <span className="font-mono text-[13px] font-semibold text-white">{String(value)}</span>}
+                          {isPending ? <Badge tone="warn">PENDING</Badge> : <span className="font-mono text-[13px] font-semibold text-slate-900">{String(value)}</span>}
                         </td>
                       </tr>
                     );
@@ -116,9 +116,9 @@ export default function Handover() {
             <Card title="Baseline diagnostics" icon={<Info size={14} />}>
               <div className="grid grid-cols-2 gap-2 text-[11.5px]">
                 {Object.entries(handover.data?.diagnostics ?? {}).map(([key, value]) => (
-                  <div key={key} className="rounded-md border border-line/60 bg-ink/40 px-2 py-1.5">
+                  <div key={key} className="rounded-md border border-line/60 bg-white/40 px-2 py-1.5">
                     <p className="text-[9.5px] uppercase tracking-wider text-slate-500">{key.replaceAll("_", " ")}</p>
-                    <p className="mt-0.5 truncate font-mono text-[11.5px] text-slate-200" title={Array.isArray(value) ? value.join(", ") : String(value)}>
+                    <p className="mt-0.5 truncate font-mono text-[11.5px] text-slate-700" title={Array.isArray(value) ? value.join(", ") : String(value)}>
                       {Array.isArray(value) ? `${value.length} cells` : typeof value === "number" ? num(value, Number.isInteger(value) ? 0 : 2) : String(value ?? "—")}
                     </p>
                   </div>
@@ -132,12 +132,12 @@ export default function Handover() {
               {request.loading && <Loading />}
               {request.data && (
                 <div className="space-y-2 text-[11.5px]">
-                  <div className="flex items-center justify-between rounded-md border border-line/60 bg-ink/40 px-2.5 py-2">
-                    <span className="text-slate-400">Configured status</span>
+                  <div className="flex items-center justify-between rounded-md border border-line/60 bg-white/40 px-2.5 py-2">
+                    <span className="text-slate-500">Configured status</span>
                     <Badge tone={request.data.configured.status === "applied" ? "good" : "warn"}>{String(request.data.configured.status)}</Badge>
                   </div>
-                  <div className="flex items-center justify-between rounded-md border border-line/60 bg-ink/40 px-2.5 py-2">
-                    <span className="text-slate-400">Current store state</span>
+                  <div className="flex items-center justify-between rounded-md border border-line/60 bg-white/40 px-2.5 py-2">
+                    <span className="text-slate-500">Current store state</span>
                     <Badge tone={request.data.state?.status === "applied" ? "good" : "warn"}>{String(request.data.state?.status ?? "pending")}</Badge>
                   </div>
                   {request.data.state?.status === "applied" && (
@@ -173,21 +173,21 @@ export default function Handover() {
             <Card title="Change-request impact" icon={<GitCompareArrows size={14} />} right={<Badge tone="good">{state.request_id ?? "applied"}</Badge>}>
               <div className="grid gap-3 lg:grid-cols-[1.1fr_1fr]">
                 <div className="grid grid-cols-2 gap-2 text-[11.5px]">
-                  <div className="rounded-md border border-line/60 bg-ink/40 px-2.5 py-2">
+                  <div className="rounded-md border border-line/60 bg-white/40 px-2.5 py-2">
                     <p className="text-[9.5px] uppercase tracking-wider text-slate-500">Baseline A2 → A6</p>
-                    <p className="mt-0.5 font-mono text-[12px] text-slate-200">{num(state.baseline_a2 ?? null, 2)} → <span className="text-moss">{num(state.post_a2 ?? null, 2)}</span> GB</p>
+                    <p className="mt-0.5 font-mono text-[12px] text-slate-700">{num(state.baseline_a2 ?? null, 2)} → <span className="text-moss">{num(state.post_a2 ?? null, 2)}</span> GB</p>
                     <p className="text-[10px] text-slate-500">Δ {num(comparison.traffic_delta_gb ?? 0, 2)} GB</p>
                   </div>
-                  <div className="rounded-md border border-line/60 bg-ink/40 px-2.5 py-2">
+                  <div className="rounded-md border border-line/60 bg-white/40 px-2.5 py-2">
                     <p className="text-[9.5px] uppercase tracking-wider text-slate-500">Baseline A3 → A7</p>
-                    <p className="mt-0.5 font-mono text-[12px] text-slate-200">{num(state.baseline_a3 ?? null)} → <span className="text-moss">{num(state.post_a3 ?? null)}</span></p>
+                    <p className="mt-0.5 font-mono text-[12px] text-slate-700">{num(state.baseline_a3 ?? null)} → <span className="text-moss">{num(state.post_a3 ?? null)}</span></p>
                     <p className="text-[10px] text-slate-500">Δ {num(comparison.incident_delta ?? 0)} incidents · threshold {state.min_consecutive_down_intervals ?? 3}</p>
                   </div>
                   {late && (
-                    <div className="col-span-2 rounded-md border border-line/60 bg-ink/40 px-2.5 py-2">
+                    <div className="col-span-2 rounded-md border border-line/60 bg-white/40 px-2.5 py-2">
                       <p className="text-[9.5px] uppercase tracking-wider text-slate-500">Late collector rows (no feed re-read)</p>
-                      <p className="mt-0.5 text-slate-300">
-                        <span className="font-mono text-slate-100">{late.applied}</span>/{late.rows_in_file} applied · {late.filled_gaps} gap fills · {late.replaced_readings} replacements · {late.ignored_lower_ingest_seq} lost on ingest_seq
+                      <p className="mt-0.5 text-slate-600">
+                        <span className="font-mono text-slate-800">{late.applied}</span>/{late.rows_in_file} applied · {late.filled_gaps} gap fills · {late.replaced_readings} replacements · {late.ignored_lower_ingest_seq} lost on ingest_seq
                       </p>
                       <p className="text-[10px] text-slate-500">{late.older_than_2h_watermark} rows older than the 2 h watermark ({late.watermark ? clock(late.watermark) : "—"}).</p>
                     </div>

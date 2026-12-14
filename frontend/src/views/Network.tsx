@@ -16,7 +16,7 @@ import { useAsync } from "../hooks";
 import { Badge, Card, Empty, ErrorBox, Field, Loading, SectionHeader, Stat, chartAxis, clock, gb, num, shortTs, tooltipStyle } from "../ui";
 
 const statusTone = (code: number) =>
-  code === 2 ? "border-danger/50 bg-danger/15 text-danger" : code === 3 ? "border-amberx/40 bg-amberx/10 text-amberx" : code === 1 ? "border-moss/30 bg-moss/10 text-moss" : "border-line bg-panel2 text-slate-400";
+  code === 2 ? "border-danger/50 bg-danger/15 text-danger" : code === 3 ? "border-amberx/40 bg-amberx/10 text-amberx" : code === 1 ? "border-moss/30 bg-moss/10 text-moss" : "border-line bg-panel2 text-slate-500";
 
 function CellExplorer({ onPick, selected }: { onPick: (id: string) => void; selected: string | null }) {
   const [search, setSearch] = useState("");
@@ -55,7 +55,7 @@ function CellExplorer({ onPick, selected }: { onPick: (id: string) => void; sele
     >
       <div className="grid grid-cols-2 gap-2 border-b border-line/60 px-3 py-2.5 lg:grid-cols-4">
         <Field label="Search">
-          <div className="flex items-center gap-1.5 rounded-lg border border-line bg-ink/60 px-2">
+          <div className="flex items-center gap-1.5 rounded-lg border border-line bg-white/60 px-2">
             <Search size={13} className="text-slate-500" />
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="cell or site" className="w-full bg-transparent py-1.5 text-sm outline-none" />
           </div>
@@ -98,7 +98,7 @@ function CellExplorer({ onPick, selected }: { onPick: (id: string) => void; sele
               <tr key={cell.cell_id} onClick={() => onPick(cell.cell_id)} className={`cursor-pointer hover:bg-panel2/70 ${selected === cell.cell_id ? "bg-cyan/10" : ""}`}>
                 <td className="td font-mono text-cyan">{cell.cell_id}</td>
                 <td className="td">{cell.site_id}</td>
-                <td className="td text-slate-400">{cell.vendor}</td>
+                <td className="td text-slate-500">{cell.vendor}</td>
                 <td className="td text-right font-mono">{num(cell.traffic_gb, 1)}</td>
                 <td className="td text-right font-mono">{cell.mean_prb === null ? "—" : num(cell.mean_prb, 1)}</td>
                 <td className={`td text-right font-mono ${cell.missing_readings > 0 ? "text-amberx" : ""}`}>{num(cell.missing_readings)}</td>
@@ -132,10 +132,10 @@ function CellDetail({ cellId, onClose }: { cellId: string; onClose: () => void }
         <div className="flex items-center gap-2">
           <div className="flex overflow-hidden rounded-md border border-line">
             {[1, 2].map((value) => (
-              <button key={value} onClick={() => setDay(value)} className={`px-2 py-1 text-[11px] ${day === value ? "bg-cyan/20 text-cyan" : "text-slate-400 hover:text-white"}`}>Day {value}</button>
+              <button key={value} onClick={() => setDay(value)} className={`px-2 py-1 text-[11px] ${day === value ? "bg-cyan/20 text-cyan" : "text-slate-500 hover:text-slate-900"}`}>Day {value}</button>
             ))}
           </div>
-          <button onClick={onClose} className="rounded-md border border-line p-1 text-slate-400 hover:text-white"><X size={13} /></button>
+          <button onClick={onClose} className="rounded-md border border-line p-1 text-slate-500 hover:text-slate-900"><X size={13} /></button>
         </div>
       }
       pad={false}
@@ -144,8 +144,8 @@ function CellDetail({ cellId, onClose }: { cellId: string; onClose: () => void }
       {cell && (
         <>
           <div className="grid grid-cols-2 gap-2 px-4 py-3 lg:grid-cols-4">
-            <div><p className="card-title">Site</p><p className="mt-0.5 font-mono text-sm text-slate-200">{cell.site_id}</p></div>
-            <div><p className="card-title">Vendor</p><p className="mt-0.5 font-mono text-sm text-slate-200">{cell.vendor}</p></div>
+            <div><p className="card-title">Site</p><p className="mt-0.5 font-mono text-sm text-slate-700">{cell.site_id}</p></div>
+            <div><p className="card-title">Vendor</p><p className="mt-0.5 font-mono text-sm text-slate-700">{cell.vendor}</p></div>
             <div><p className="card-title">Day {day} traffic</p><p className="mt-0.5 font-mono text-sm text-cyan">{gb(day === 2 ? cell.day2_gb : cell.day1_gb)}</p></div>
             <div><p className="card-title">Status</p><p className="mt-0.5">{cell.decommissioned ? <Badge tone="warn">decommissioned</Badge> : <Badge tone="good">active</Badge>}</p></div>
           </div>
@@ -153,7 +153,7 @@ function CellDetail({ cellId, onClose }: { cellId: string; onClose: () => void }
             {series.loading ? <Loading /> : !points.length ? <Empty>No series data.</Empty> : (
               <ResponsiveContainer>
                 <ComposedChart data={points} margin={{ top: 8, right: 12, left: -10, bottom: 0 }}>
-                  <CartesianGrid stroke="#16233a" strokeDasharray="3 4" vertical={false} />
+                  <CartesianGrid stroke="#ddd8f8" strokeDasharray="3 4" vertical={false} />
                   <XAxis dataKey="label" {...chartAxis} interval={47} tickLine={false} axisLine={false} />
                   <YAxis yAxisId="left" {...chartAxis} tickLine={false} axisLine={false} width={50} />
                   <YAxis yAxisId="right" orientation="right" domain={[0, 100]} {...chartAxis} tickLine={false} axisLine={false} width={38} />
@@ -167,7 +167,7 @@ function CellDetail({ cellId, onClose }: { cellId: string; onClose: () => void }
           <div className="grid gap-3 border-t border-line/60 px-4 py-3 lg:grid-cols-2">
             <div>
               <p className="card-title mb-1.5">Interval legend</p>
-              <p className="text-[11.5px] leading-relaxed text-slate-400">
+              <p className="text-[11.5px] leading-relaxed text-slate-500">
                 Missing = no row (unknown), never an outage. Down = <span className="font-mono">avail_sec == 0</span>.
                 Decommissioned = expected silence after <span className="font-mono">{cell.decommissioned_at ?? "n/a"}</span>.
               </p>
@@ -175,7 +175,7 @@ function CellDetail({ cellId, onClose }: { cellId: string; onClose: () => void }
             <div>
               <p className="card-title mb-1.5">Linked incidents</p>
               {detail.data?.incidents.length ? (
-                <ul className="space-y-1 text-[11.5px] text-slate-400">
+                <ul className="space-y-1 text-[11.5px] text-slate-500">
                   {detail.data.incidents.slice(0, 3).map((incident) => (
                     <li key={incident.incident_id} className="flex items-center gap-2">
                       <Badge tone={incident.classification === "planned" ? "warn" : "bad"}>{incident.classification}</Badge>
@@ -205,7 +205,7 @@ function NetworkAtInterval({ index, onChange }: { index: number; onChange: (valu
     >
       <div className="flex items-center gap-3 border-b border-line/60 px-4 py-3">
         <input type="range" min={0} max={575} value={index} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-cyan" />
-        <span className="w-10 text-right font-mono text-[11px] text-slate-400">{index}</span>
+        <span className="w-10 text-right font-mono text-[11px] text-slate-500">{index}</span>
       </div>
       {map.loading && <Loading />}
       {current && (
