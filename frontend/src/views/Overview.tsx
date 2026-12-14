@@ -1,4 +1,4 @@
-import { Activity, ArrowDownRight, ArrowUpRight, BellRing, Gamepad2, LayoutGrid, MoonStar, RadioTower, Sparkles, Trophy, Wifi } from "lucide-react";
+import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BellRing, ClipboardCheck, Eye, Gamepad2, LayoutGrid, MoonStar, RadioTower, Search, Sparkles, Trophy, Wifi } from "lucide-react";
 import {
   Area,
   AreaChart,
@@ -17,7 +17,16 @@ import {
 } from "recharts";
 import { api } from "../api";
 import { useAsync } from "../hooks";
-import { Badge, BrandWheel, Card, Empty, ErrorBox, Loading, SectionHeader, Stat, chartAxis, clock, gb, num, pct, shortTs, tooltipStyle } from "../ui";
+import { Badge, BrandWheel, Card, Empty, ErrorBox, Loading, NextStep, SectionHeader, Stat, Term, chartAxis, clock, gb, num, pct, shortTs, tooltipStyle } from "../ui";
+
+const JOURNEY = [
+  { step: 1, icon: Eye, label: "See what happened", body: "The night in six numbers.", href: "overview" },
+  { step: 2, icon: Search, label: "Find the problems", body: "Incidents that need attention.", href: "incidents" },
+  { step: 3, icon: MoonStar, label: "Spot quiet cells", body: "Awake, but carrying nothing.", href: "sleeping" },
+  { step: 4, icon: ClipboardCheck, label: "Hand it over", body: "Copy-ready answers A1–A7.", href: "handover" },
+];
+
+const goTo = (key: string) => { window.location.hash = `/${key}`; };
 
 const PLATFORMS = [
   { name: "BingoPlus", icon: LayoutGrid, tone: "text-brand-sky" },
@@ -61,6 +70,38 @@ export default function Overview() {
         }
       />
 
+      <nav aria-label="Start here" className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+        {JOURNEY.map((item, i) => {
+          const Icon = item.icon;
+          const active = i === 0;
+          return (
+            <a
+              key={item.step}
+              href={`#/${item.href}`}
+              className={`group relative flex items-center gap-3 rounded-2xl border px-4 py-3 transition ${
+                active
+                  ? "border-brand-purple/40 bg-brand-gradient text-white shadow-glow"
+                  : "border-line/80 bg-panel hover:border-brand-purple/50 hover:shadow-card"
+              }`}
+            >
+              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${active ? "bg-white/20 text-white" : "bg-brand-gradient text-white shadow-glow"}`}>
+                <Icon size={16} />
+              </span>
+              <span className="min-w-0">
+                <span className={`block text-[10px] font-semibold uppercase tracking-[0.18em] ${active ? "text-white/80" : "text-slate-500"}`}>
+                  Start here · {item.step} of 4
+                </span>
+                <span className={`block truncate text-[13px] font-semibold ${active ? "text-white" : "text-slate-900"}`}>{item.label}</span>
+                <span className={`block truncate text-[11px] ${active ? "text-white/85" : "text-slate-500"}`}>{item.body}</span>
+              </span>
+              {i < JOURNEY.length - 1 && (
+                <ArrowRight size={15} className="absolute -right-2.5 top-1/2 z-10 hidden -translate-y-1/2 text-brand-purple xl:block" />
+              )}
+            </a>
+          );
+        })}
+      </nav>
+
       <div className="relative overflow-hidden rounded-2xl border border-brand-purple/25 bg-brand-soft px-5 py-4 shadow-glow">
         <BrandWheel className="pointer-events-none absolute -bottom-20 right-6 h-44 w-44 opacity-25" inner="bg-[#e6e3ff]" />
         <div className="relative flex flex-wrap items-center justify-between gap-4">
@@ -70,8 +111,20 @@ export default function Overview() {
               Keeping <span className="brand-text">BingoPlus, ArenaPlus &amp; friends</span> live, all night.
             </h2>
             <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">
-              This 48-hour RAN feed is the network underneath DigiPlus&apos;s platforms. Every incident below is
-              traffic or downtime players would actually feel.
+              This 48-hour <Term explain="Radio Access Network — the cell towers (and the sensors reporting on them) that carry DigiPlus traffic.">RAN</Term> feed is
+              the network underneath DigiPlus&apos;s platforms. Every incident below is traffic or downtime players would actually feel.
+            </p>
+            <p className="mt-2 rounded-xl border border-white/50 bg-white/60 px-3 py-2 text-[12px] leading-relaxed text-slate-700">
+              <strong className="text-slate-900">Last night in one breath:</strong> the network carried{" "}
+              <strong className="text-slate-900">{gb(cards.total_traffic_gb)}</strong> across {num(cards.sites)} sites.{" "}
+              <strong className="text-slate-900">{num(data.incidents.unplanned)} incidents</strong> need attention (
+              {num(data.incidents.planned)} were planned maintenance), and{" "}
+              <strong className="text-slate-900">{num(cards.sleeping_suspects)} cells</strong> looked awake but carried almost no
+              traffic. We cleaned {num(cards.duplicates_removed)} duplicate readings; {num(cards.missing_readings)} readings were
+              missing — and missing never counts as “down”.
+              <a href="#/incidents" className="ml-1 inline-flex items-center gap-0.5 font-semibold text-brand-purple hover:underline">
+                See the problems <ArrowRight size={12} />
+              </a>
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -89,13 +142,14 @@ export default function Overview() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
-        <Stat label="Total traffic" value={gb(cards.total_traffic_gb)} numericValue={cards.total_traffic_gb} numericDigits={2} numericSuffix=" GB" hint={`R3 counter diff · ${num(data.traffic.counter_resets)} resets`} tone="cyan" icon={<ArrowDownRight size={14} />} />
-        <Stat label="Clean readings" value={num(cards.clean_readings)} numericValue={cards.clean_readings} hint={`${num(cards.duplicates_removed)} duplicates removed`} icon={<RadioTower size={14} />} />
-        <Stat label="Unplanned incidents" value={num(cards.unplanned_incidents)} numericValue={cards.unplanned_incidents} hint={`${num(cards.planned_incidents)} planned (R6)`} tone="bad" icon={<BellRing size={14} />} />
-        <Stat label="Mean PRB" value={pct(cards.mean_prb)} numericValue={cards.mean_prb} numericDigits={1} numericSuffix="%" hint={`${num(data.prb.valid_readings)} valid readings`} tone="warn" icon={<Activity size={14} />} />
-        <Stat label="Sleeping suspects" value={num(cards.sleeping_suspects)} numericValue={cards.sleeping_suspects} hint={`${num(data.sleeping.investigation)} more under investigation`} tone="good" icon={<MoonStar size={14} />} />
-        <Stat label="Active cells" value={num(cards.active_cells)} numericValue={cards.active_cells} hint={`${num(cards.decommissioned_cells)} decommissioned · ${num(cards.sites)} sites`} icon={<Wifi size={14} />} />
+        <Stat label="Total traffic" value={gb(cards.total_traffic_gb)} numericValue={cards.total_traffic_gb} numericDigits={2} numericSuffix=" GB" hint={`R3 counter diff · ${num(data.traffic.counter_resets)} resets`} tone="cyan" icon={<ArrowDownRight size={14} />} onClick={() => goTo("network")} />
+        <Stat label="Clean readings" value={num(cards.clean_readings)} numericValue={cards.clean_readings} hint={`${num(cards.duplicates_removed)} duplicates removed`} icon={<RadioTower size={14} />} onClick={() => goTo("quality")} />
+        <Stat label="Unplanned incidents" value={num(cards.unplanned_incidents)} numericValue={cards.unplanned_incidents} hint={`${num(cards.planned_incidents)} planned (R6)`} tone="bad" icon={<BellRing size={14} />} onClick={() => goTo("incidents")} />
+        <Stat label="Mean PRB" value={pct(cards.mean_prb)} numericValue={cards.mean_prb} numericDigits={1} numericSuffix="%" hint={`${num(data.prb.valid_readings)} valid readings`} tone="warn" icon={<Activity size={14} />} onClick={() => goTo("quality")} />
+        <Stat label="Sleeping suspects" value={num(cards.sleeping_suspects)} numericValue={cards.sleeping_suspects} hint={`${num(data.sleeping.investigation)} more under investigation`} tone="good" icon={<MoonStar size={14} />} onClick={() => goTo("sleeping")} />
+        <Stat label="Active cells" value={num(cards.active_cells)} numericValue={cards.active_cells} hint={`${num(cards.decommissioned_cells)} decommissioned · ${num(cards.sites)} sites`} icon={<Wifi size={14} />} onClick={() => goTo("network")} />
       </div>
+      <p className="-mt-1 text-[10.5px] text-slate-500">Tip: tap any number above to jump straight to its detail page.</p>
 
       <div className="grid gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="Day 2 traffic profile · 5-minute intervals" icon={<Activity size={14} />} right={<Badge tone="cyan">{gb(data.traffic.day2_gb)}</Badge>}>
@@ -216,6 +270,13 @@ export default function Overview() {
           </div>
         ) : <div className="p-4"><Empty>No incidents loaded.</Empty></div>}
       </Card>
+
+      <NextStep
+        title="Overview done — dig into the problems"
+        body="You have the night in six numbers. Next, look at the incidents that need attention — and which of them were just planned maintenance."
+        href="incidents"
+        cta="See the problems"
+      />
     </div>
   );
 }

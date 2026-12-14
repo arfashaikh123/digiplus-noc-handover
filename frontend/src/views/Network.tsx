@@ -13,7 +13,7 @@ import {
 import type { CellRow, NetworkMap } from "../api";
 import { api } from "../api";
 import { useAsync } from "../hooks";
-import { Badge, Card, Empty, ErrorBox, Field, Loading, SectionHeader, Stat, chartAxis, clock, gb, num, shortTs, tooltipStyle } from "../ui";
+import { Badge, Card, Empty, ErrorBox, Field, Loading, NextStep, SectionHeader, Stat, chartAxis, clock, gb, num, shortTs, tooltipStyle } from "../ui";
 
 const statusTone = (code: number) =>
   code === 2 ? "border-danger/50 bg-danger/15 text-danger" : code === 3 ? "border-amberx/40 bg-amberx/10 text-amberx" : code === 1 ? "border-moss/30 bg-moss/10 text-moss" : "border-line bg-panel2 text-slate-500";
@@ -262,6 +262,13 @@ export default function Network() {
         {selected ? <CellDetail cellId={selected} onClose={() => setSelected(null)} /> : <Card title="Cell detail"><Empty>Select a cell from the explorer.</Empty></Card>}
       </div>
       <NetworkAtInterval index={interval} onChange={setInterval} />
+
+      <NextStep
+        title="Explored the network — now see what actually broke"
+        body="Cell-level colors show status at one moment. The Incidents page merges those moments into the outages that mattered, and excuses the ones covered by planned maintenance."
+        href="incidents"
+        cta="See the incidents"
+      />
     </div>
   );
 }

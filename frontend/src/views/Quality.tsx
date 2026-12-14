@@ -1,7 +1,7 @@
 import { CheckCircle2, Database, Download, FileWarning, Layers, ScrollText, ShieldQuestion } from "lucide-react";
 import { api } from "../api";
 import { useAsync } from "../hooks";
-import { Badge, Card, Empty, ErrorBox, Loading, SectionHeader, Stat, num } from "../ui";
+import { Badge, Card, Empty, ErrorBox, Loading, NextStep, SectionHeader, Stat, num } from "../ui";
 
 export default function Quality() {
   const quality = useAsync(() => api.quality(), []);
@@ -120,6 +120,13 @@ export default function Quality() {
           </div>
         </>
       )}
+
+      <NextStep
+        title="Data checked — ready to hand over?"
+        body="This page proves the numbers are trustworthy. The Handover page turns them into copy-ready answers A1–A7 for the incoming shift."
+        href="handover"
+        cta="Go to the handover"
+      />
     </div>
   );
 }

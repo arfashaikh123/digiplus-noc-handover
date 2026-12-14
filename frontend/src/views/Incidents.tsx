@@ -3,7 +3,7 @@ import { BellRing, CalendarClock, ChevronRight, ShieldAlert, Wrench, X } from "l
 import type { Incident } from "../api";
 import { api } from "../api";
 import { useAsync } from "../hooks";
-import { Badge, Card, Empty, ErrorBox, Field, Loading, SectionHeader, Stat, clock, num } from "../ui";
+import { Badge, Card, Empty, ErrorBox, Field, Loading, NextStep, SectionHeader, Stat, clock, num } from "../ui";
 
 type Detail = {
   incident: Incident;
@@ -152,6 +152,13 @@ export default function Incidents() {
           <Card title="Incident detail" icon={<ShieldAlert size={14} />}><Empty>Select an incident to inspect cell runs and maintenance containment.</Empty></Card>
         )}
       </div>
+
+      <NextStep
+        title="Outages understood — now check for quiet cells"
+        body="A cell can look 'available' yet carry almost no traffic — a sleeping cell. The next page compares today with yesterday, slot by slot."
+        href="sleeping"
+        cta="Check for sleeping cells"
+      />
     </div>
   );
 }

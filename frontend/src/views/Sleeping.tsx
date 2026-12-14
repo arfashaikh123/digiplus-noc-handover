@@ -2,7 +2,7 @@ import { MoonStar, Radar, ScanSearch, ShieldCheck } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../api";
 import { useAsync } from "../hooks";
-import { Badge, Card, Empty, ErrorBox, Loading, SectionHeader, Stat, chartAxis, clock, num, pct, tooltipStyle } from "../ui";
+import { Badge, Card, Empty, ErrorBox, Loading, NextStep, SectionHeader, Stat, chartAxis, clock, num, pct, tooltipStyle } from "../ui";
 
 export default function Sleeping() {
   const data = useAsync(() => api.sleeping(), []);
@@ -99,6 +99,13 @@ export default function Sleeping() {
           </div>
         </Card>
       )}
+
+      <NextStep
+        title="Quiet cells spotted — can we trust the data?"
+        body="Before handing over, prove the numbers: duplicates removed, missing readings handled honestly, and PRB normalised per vendor. That audit trail lives on the next page."
+        href="quality"
+        cta="Verify the data"
+      />
     </div>
   );
 }

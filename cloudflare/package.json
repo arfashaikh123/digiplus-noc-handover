@@ -1,0 +1,14 @@
+{
+  "name": "digiplus-noc-handover-cloudflare",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cloudflare Worker + Static Assets deployment of the DigiPlus NOC dashboard (read-only snapshot API).",
+  "scripts": {
+    "export": "python export_snapshot.py",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

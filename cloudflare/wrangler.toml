@@ -1,0 +1,12 @@
+name = "digiplus-noc-handover"
+main = "src/index.js"
+compatibility_date = "2025-03-01"
+
+# The built dashboard (frontend/dist) plus the exported API snapshot
+# (public/api-data/*.json) are served as Workers Static Assets.
+# Requests matching a static file are served directly; everything else
+# (including all /api/* calls) runs the Worker in src/index.js.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"

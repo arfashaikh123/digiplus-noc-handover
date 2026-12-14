@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animate, motion } from "framer-motion";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, ArrowRight, Info } from "lucide-react";
 import { Badge as UiBadge } from "./components/ui/badge";
 import { Progress } from "./components/ui/progress";
 import { Skeleton } from "./components/ui/skeleton";
+import { Tooltip, TooltipContent, TooltipTrigger } from "./components/ui/tooltip";
 import { cn } from "./lib/utils";
 
 export const num = (value: number | null | undefined, digits = 0) =>
@@ -112,7 +113,7 @@ export function Card({ title, icon, right, children, className = "", pad = true 
   );
 }
 
-export function Stat({ label, value, hint, tone = "default", icon, numericValue, numericDigits = 0, numericSuffix = "" }: {
+export function Stat({ label, value, hint, tone = "default", icon, numericValue, numericDigits = 0, numericSuffix = "", onClick }: {
   label: string;
   value: ReactNode;
   hint?: ReactNode;
@@ -121,12 +122,13 @@ export function Stat({ label, value, hint, tone = "default", icon, numericValue,
   numericValue?: number | null;
   numericDigits?: number;
   numericSuffix?: string;
+  onClick?: () => void;
 }) {
   const tones: Record<string, string> = {
     default: "text-slate-900",
     good: "text-moss",
     warn: "text-amberx",
-    bad: "text-rose-300",
+    bad: "text-danger",
     cyan: "text-brand-sky",
   };
   const accents: Record<string, string> = {
@@ -143,7 +145,12 @@ export function Stat({ label, value, hint, tone = "default", icon, numericValue,
       animate="show"
       whileHover={{ y: -2 }}
       transition={{ type: "spring", stiffness: 400, damping: 28 }}
-      className="card relative overflow-hidden px-4 py-3"
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } } : undefined}
+      title={onClick ? "Open this section" : undefined}
+      className={`card relative overflow-hidden px-4 py-3 ${onClick ? "cursor-pointer hover:border-brand-purple/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40" : ""}`}
     >
       <span className={cn("absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r to-transparent", tone === "cyan" ? "from-brand-blue via-brand-purple to-brand-magenta" : accents[tone])} />
       <div className="flex items-center justify-between">
@@ -221,6 +228,41 @@ export const tooltipStyle = {
   },
   labelStyle: { color: "#6b6390", fontSize: 11 },
 };
+
+/** Plain-English glossary term: dotted underline + hover explanation. */
+export function Term({ children, explain }: { children: ReactNode; explain: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="cursor-help border-b border-dotted border-brand-purple/60 text-inherit">{children}</span>
+      </TooltipTrigger>
+      <TooltipContent>{explain}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+/** "What next?" footer strip that walks a first-time user through the story. */
+export function NextStep({ title, body, href, cta }: { title: string; body: string; href: string; cta: string }) {
+  return (
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      animate="show"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-purple/25 bg-brand-soft px-5 py-4"
+    >
+      <div className="max-w-2xl">
+        <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-purple">
+          <Info size={11} /> Next step
+        </p>
+        <p className="mt-1 font-display text-[15px] font-semibold text-slate-900">{title}</p>
+        <p className="mt-0.5 text-[12px] leading-relaxed text-slate-600">{body}</p>
+      </div>
+      <a href={`#/${href}`} className="btn btn-primary shrink-0 px-4 py-2 text-[12.5px]">
+        {cta} <ArrowRight size={13} />
+      </a>
+    </motion.div>
+  );
+}
 
 export function SectionHeader({ title, subtitle, right }: { title: string; subtitle: string; right?: ReactNode }) {
   return (

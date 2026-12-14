@@ -27,3 +27,6 @@ Thumbs.db
 
 # Frontend build info
 frontend/*.tsbuildinfo
+
+# Cloudflare generated snapshot (re-export before deploy)
+cloudflare/public/

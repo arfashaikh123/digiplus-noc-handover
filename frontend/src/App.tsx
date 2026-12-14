@@ -36,18 +36,18 @@ const GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: "Operate",
     items: [
-      { key: "overview", label: "Overview", icon: Activity, element: Overview, hint: "48-hour network pulse" },
-      { key: "network", label: "Network", icon: Wifi, element: Network, hint: "Cells, sites & timeline" },
-      { key: "incidents", label: "Incidents", icon: BellRing, element: Incidents, hint: "R5/R6 incident review" },
-      { key: "sleeping", label: "Sleeping Cells", icon: MoonStar, element: Sleeping, hint: "Day-1 vs Day-2 detection" },
+      { key: "overview", label: "Overview", icon: Activity, element: Overview, hint: "What happened last night" },
+      { key: "incidents", label: "Incidents", icon: BellRing, element: Incidents, hint: "Problems to look at" },
+      { key: "sleeping", label: "Sleeping Cells", icon: MoonStar, element: Sleeping, hint: "Quiet cells to check" },
+      { key: "network", label: "Network", icon: Wifi, element: Network, hint: "Every cell, on a map" },
     ],
   },
   {
     label: "Assure",
     items: [
-      { key: "quality", label: "Data Quality", icon: ShieldQuestion, element: Quality, hint: "R1–R7 evidence" },
-      { key: "handover", label: "Handover", icon: ClipboardCheck, element: Handover, hint: "Answers A1–A7" },
-      { key: "guide", label: "How It Works", icon: Workflow, element: Explanation, hint: "Issue → pipeline design" },
+      { key: "quality", label: "Data Quality", icon: ShieldQuestion, element: Quality, hint: "Can we trust the numbers?" },
+      { key: "handover", label: "Handover", icon: ClipboardCheck, element: Handover, hint: "Answers A1–A7 to copy" },
+      { key: "guide", label: "How It Works", icon: Workflow, element: Explanation, hint: "Explain it like I'm new" },
     ],
   },
   {

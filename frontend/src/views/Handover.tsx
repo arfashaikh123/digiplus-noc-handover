@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ClipboardCheck, FileJson, GitCompareArrows, Info, Lock, Send } from "lucide-react";
+import { Check, ClipboardCheck, ClipboardCopy, FileJson, GitCompareArrows, Info, Lock, Send } from "lucide-react";
 import { api, type ChangeRequestState } from "../api";
 import { useAsync } from "../hooks";
 import { Badge, Card, Empty, ErrorBox, Field, Loading, SectionHeader, clock, num } from "../ui";
@@ -38,6 +38,7 @@ export default function Handover() {
   const [result, setResult] = useState<ChangeRequestState | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const appliedRequest = request.data?.state?.status === "applied" ? request.data.state.request : null;
 
@@ -69,6 +70,28 @@ export default function Handover() {
   const state = request.data?.state;
   const comparison = state?.comparison;
   const late = comparison?.late_rows;
+
+  const plainSummary = answers
+    ? [
+        `DigiPlus night-shift handover (NOC-5900) — 07–08 Dec 2026`,
+        `Clean readings: ${num(answers.A1)} · Traffic carried: ${num(answers.A2, 2)} GB · Unplanned incidents needing attention: ${num(answers.A3)} · Mean PRB: ${num(answers.A4, 2)}%`,
+        `Sleeping cells (awake but carrying ~no traffic): ${answers.A5}`,
+        pending
+          ? `Post-change figures: pending — waiting for the approved change request.`
+          : `After the change request: traffic ${num(answers.A6, 2)} GB, unplanned incidents ${num(answers.A7)} (3-interval rule + late collector rows merged, nothing re-read).`,
+        `Baseline A1–A5 unchanged by the change; A6/A7 reported beside them. Full workings: Handover page, outputs/answers.json.`,
+      ].join("\n")
+    : "";
+
+  async function copySummary() {
+    try {
+      await navigator.clipboard.writeText(plainSummary);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -126,6 +149,19 @@ export default function Handover() {
               </div>
             </Card>
           </div>
+
+          <Card title="Hand this to the next shift (plain English)" icon={<ClipboardCopy size={14} />} right={
+            <button onClick={copySummary} disabled={!answers} className="btn btn-primary">
+              {copied ? <Check size={12} /> : <ClipboardCopy size={12} />} {copied ? "Copied!" : "Copy summary"}
+            </button>
+          }>
+            <p className="whitespace-pre-line rounded-xl border border-line/70 bg-white/60 px-4 py-3 font-mono text-[12px] leading-relaxed text-slate-700">
+              {plainSummary}
+            </p>
+            <p className="mt-2 text-[11px] text-slate-500">
+              One click copies exactly this text for chat, email or the handover log — generated live from the answers above, never typed by hand.
+            </p>
+          </Card>
 
           <div className="grid gap-4 xl:grid-cols-[1fr_1.1fr]">
             <Card title="Change-request status" icon={<Lock size={14} />}>
