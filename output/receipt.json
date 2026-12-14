@@ -3,7 +3,7 @@
   "receipt_kind": "computed_handover_receipt",
   "receipt_note": "Self-checksummed handover receipt generated from the applied change request. It is not the assessment platform receipt; paste that code into line 1 of README.md when the platform provides it.",
   "request_id": "CR-LATE-20261208",
-  "generated_at": "2026-12-14T06:44:39Z",
+  "generated_at": "2026-12-14T07:30:24Z",
   "answers": {
     "A1": 272808,
     "A2": 67285.35,
@@ -15,7 +15,7 @@
   },
   "artefacts": {
     "answers.json": {
-      "sha256": "7137f4cbf40d521086254d9c5936b06eb000e66fd520cee2c154f583100da28c",
+      "sha256": "22844ae06f5948f72da353e82ee0d0ad38c31c50f2a942d454ff1d7cd171e03a",
       "bytes": 1627
     },
     "incidents.csv": {
@@ -39,10 +39,10 @@
       "bytes": 34726
     },
     "change_request.json": {
-      "sha256": "ad2c6f7c063a42e8be1a6733334d6f6f116c2dfdf1569b30f9e572aad43ea653",
-      "bytes": 36065
+      "sha256": "27bdaef3347e042e7569c516236fe47944478128c28b8ae2b8973384e28f6c24",
+      "bytes": 36063
     }
   },
   "assessment_receipt": null,
-  "self_checksum": "5a24ebfd3ecf0baa4c1ce090cf24ed0f2480e5f0ea7ec0602bcbd730cd406f69"
+  "self_checksum": "61b2dc5dbb39dcf8add3c204b373f9e170bc96d9c01a277d8213270b66fbd6f4"
 }

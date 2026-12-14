@@ -1,10 +1,10 @@
 {
   "handover_ref": "NOC-5900",
-  "generated_at": "2026-12-14T06:44:39Z",
+  "generated_at": "2026-12-14T07:30:24Z",
   "status": "applied",
   "request_id": "CR-LATE-20261208",
   "description": "Late collector backlog supplied in kpi_late.csv (some rows fill gaps, some replace readings) and the incident threshold changes from 2 to 3 consecutive down intervals.",
-  "applied_at": "2026-12-14T07:06:28Z",
+  "applied_at": "2026-12-14T07:30:24Z",
   "min_consecutive_down_intervals": 3,
   "baseline_a2": 67285.35,
   "baseline_a3": 21,
@@ -12,7 +12,7 @@
   "post_a3": 18,
   "comparison": {
     "baseline": {
-      "A1": 272808,
+      "A1": null,
       "A2": 67285.35,
       "A3": 21
     },
